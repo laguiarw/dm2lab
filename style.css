@@ -28,6 +28,7 @@
   --font-size-lead: 16px;                 /* Introductory paragraphs */
   --font-size-prose: 17px;                /* Long-form text blocks */
   --font-size-page-title: clamp(22px, 5.2vw, 22px); /* Main H1 titles */
+  --font-size-listing-title: 22px;        /* Publications, News and Events headings */
   --font-size-section-title: clamp(26px, 3.2vw, 36px); /* H2 titles */
   --font-size-card-title: 20px;           /* H3 and card titles */
   --font-size-navigation: 15px;           /* Header navigation */
@@ -47,18 +48,18 @@
   --weight-label: 800;
 
   /* --- Line heights and title spacing ---------------------------------- */
-  --line-height-body: 1.65;
-  --line-height-lead: 1.75;
-  --line-height-prose: 1.85;
+  --line-height-body: 1.55;
+  --line-height-lead: 1.60;
+  --line-height-prose: 1.70;
   --line-height-heading: 1.12;
   --heading-letter-spacing: -0.035em;
 
   /* --- Colors ----------------------------------------------------------- */
   --bg: #fcfbf9;             /* Main page and section background */
   --paper: rgba(98, 98, 98, 0.055);          /* Cards and card-like panels */
-  --ink: #2f2f31;            /* Main body text */
+  --ink: rgb(102, 102, 102); /* Main body text */
   
-  --ink-strong: #111827;     /* Titles and emphasized text */
+  --ink-strong: #444444;     /* Headings, dark links, and emphasized text */
   --muted: #667085;          /* Secondary text */
   --line: #e6e8ee;           /* Borders and separators */
   --soft: #f4f6f9;           /* Subtle backgrounds / avatar placeholders */
@@ -74,13 +75,8 @@
   --about-eyebrow-gap-adjustment: 30px; /* Extra About eyebrow-to-text gap */
   --grid-gap: 18px;           /* Space between cards */
 
-  /* --- Header logos -----------------------------------------------------
-   * Change these three values to resize the UZH logo and adjust the
-   * horizontal spacing between the two logos and the navigation menu. */
-  --header-uzh-logo-height: 44px; /* UZH logo size */
-  --header-uzh-logo-offset-y: -1px; /* + moves down; - moves up */
-  --header-logo-gap: 220px;        /* Space between DM² and UZH logos */
-  --header-nav-gap: 24px;         /* Minimum space between logos and menu */
+  /* --- Header ----------------------------------------------------------- */
+  --header-nav-gap: 24px;         /* Minimum space between logo and menu */
 
   /* --- Cards ------------------------------------------------------------ */
   --card-radius: 5px;         /* Corner roundness of all cards */
@@ -161,6 +157,20 @@ main {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Keep descriptive headings available to assistive technology without
+ * displaying them in the visual layout. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* All heading levels share the same visual character. */
@@ -288,12 +298,11 @@ h3 {
   padding: 14px var(--page-gutter);
 }
 
-/* Keep both header logos in one row and align their vertical centers. */
+/* Keep the lab logo at the left of the navigation. */
 .header-logos {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: var(--header-logo-gap);
 }
 
 .header-logos > a {
@@ -306,20 +315,6 @@ h3 {
   width: 210px;
   max-width: 48vw;
   height: auto;
-}
-
-.header-uzh-logo {
-  display: block;
-  width: auto;
-  height: var(--header-uzh-logo-height);
-  transform: translateY(var(--header-uzh-logo-offset-y));
-}
-
-@media (min-width: 1051px) {
-  .header-logos {
-    width: calc((100% - 56px) * 0.58);
-    justify-content: space-between;
-  }
 }
 
 .nav {
@@ -341,7 +336,8 @@ h3 {
 }
 
 .nav a:hover,
-.nav a.active {
+.nav a.active,
+.nav-dropdown.nav-dropdown-open > a {
   color: var(--ink-strong);
 }
 
@@ -354,6 +350,51 @@ h3 {
   left: 0;
   height: 2px;
   background: var(--blue);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown > a {
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -10px;
+  min-width: max-content;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.nav-dropdown.nav-dropdown-open > .nav-dropdown-menu,
+.nav-wrap:not(.nav-enabled) .nav-dropdown:is(:hover, :focus-within) > .nav-dropdown-menu {
+  display: block;
+}
+
+.nav-dropdown-menu a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--card-radius);
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a:focus-visible {
+  background: var(--soft);
+  color: var(--ink-strong);
+}
+
+@media (min-width: 861px) and (max-width: 960px) {
+  .nav {
+    gap: 14px;
+  }
 }
 
 /* ==========================================================================
@@ -387,7 +428,7 @@ h3 {
 .prose {
   font-size: var(--font-size-prose);
   line-height: var(--line-height-prose);
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .prose p {
@@ -487,7 +528,7 @@ h3 {
 .person p {
   margin: 12px 0 0;
   font-size: var(--font-size-body);
-  color: var(--muted);
+  color: var(--ink);
 }
 
 /* Colored top border used by research-area cards on the home page. */
@@ -606,7 +647,7 @@ h3 {
 }
 
 /* ==========================================================================
-   8. RECODE PROJECT PAGE
+   8. PROJECT DETAIL PAGE
    ========================================================================== */
 
 /* Keep the project title visually connected to the page eyebrow. */
@@ -614,7 +655,26 @@ h3 {
   padding-top: 28px;
 }
 
-.recode-intro h1 {
+.project-detail {
+  scroll-margin-top: 76px;
+}
+
+.project-detail-meta {
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.project-detail-meta .status {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.project-detail-title {
+  margin-bottom: 28px;
+  font-size: var(--font-size-listing-title);
+}
+
+.recode-intro .recode-title {
   margin-bottom: 28px;
 }
 
@@ -672,16 +732,22 @@ h3 {
   margin-top: clamp(52px, 6vw, 88px);
 }
 
+.completed-project .recode-funding {
+  margin-top: 32px;
+}
+
 .recode-funding .eyebrow {
   margin-bottom: 24px;
 }
 
 .recode-funding h2 {
   margin-bottom: 0;
+  font-size: calc(var(--font-size-listing-title) - 4px);
 }
 
 .recode-funding .text-link {
   margin-top: 20px;
+  font-size: calc(var(--font-size-body) - 2px);
 }
 
 .recode-funding-logo {
@@ -690,15 +756,28 @@ h3 {
   height: clamp(72px, 6vw, 108px);
 }
 
+.recode-funding-logo.funding-logo--snsf {
+  max-width: min(100%, 336px);
+  height: clamp(58px, 4.8vw, 86px);
+}
+
 /* ==========================================================================
    9. TEAM CARDS
    ========================================================================== */
 
 .person {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 18px;
+  align-content: start;
+  gap: 16px 18px;
   padding: var(--person-card-padding);
+}
+
+.person .person-bio,
+.person .person-education {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 /* Team portrait or initials placeholder.
@@ -723,7 +802,7 @@ h3 {
 .role {
   margin-top: 3px;
   font-size: var(--font-size-role);
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: var(--muted);
 }
 
@@ -731,7 +810,7 @@ h3 {
   display: inline-block;
   margin-top: 8px;
   font-size: var(--font-size-person-link);
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: var(--blue);
 }
 
@@ -786,7 +865,8 @@ h3 {
 
 .publication-section-title {
   margin-bottom: 20px;
-  font-size: 22px; /* Change this value to resize publication section titles. */
+  font-size: var(--font-size-listing-title);
+  scroll-margin-top: 100px;
 }
 
 .publication-list {
@@ -849,7 +929,7 @@ h3 {
 
 .publication-journal {
   font-style: italic;
-  color: var(--ink);
+  color: #2f2f31;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -930,28 +1010,563 @@ h3 {
    11. NEWS PAGE
    ========================================================================== */
 
+.news-page .eyebrow {
+  margin-bottom: 20px;
+}
+
+.news-page .page-title h1 {
+  margin-bottom: 12px;
+  font-size: var(--font-size-listing-title);
+}
+
+.news-intro {
+  margin: 0;
+  font-size: var(--font-size-lead);
+  line-height: var(--line-height-lead);
+  color: var(--ink);
+}
+
+.news-section {
+  padding-bottom: clamp(72px, 7vw, 112px);
+}
+
+.news-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.news-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.news-filter-field {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: var(--weight-label);
+  color: var(--muted);
+}
+
+.news-filter {
+  min-height: 42px;
+  padding: 8px 34px 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: var(--weight-link);
+  color: var(--ink-strong);
+  cursor: pointer;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.news-filter:hover {
+  color: var(--ink-strong);
+  border-color: rgba(48, 98, 255, 0.45);
+}
+
+.news-filter:focus-visible {
+  outline: 3px solid rgba(48, 98, 255, 0.24);
+  outline-offset: 2px;
+}
+
+.news-count {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--weight-link);
+  color: var(--muted);
+}
+
 .news-list {
   display: grid;
   gap: var(--grid-gap);
 }
 
-.news-item {
+.news-groups {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 28px;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.news-group-title {
+  margin-bottom: 16px;
+  font-size: var(--font-size-listing-title);
+}
+
+.news-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.news-group-header .news-group-title {
+  margin-bottom: 0;
+}
+
+.news-archive-jump {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: var(--weight-link);
+  color: var(--blue);
+}
+
+.news-archive-jump[hidden] {
+  display: none;
+}
+
+.news-featured-list,
+.news-compact-list {
+  display: grid;
+  gap: 16px;
+}
+
+.news-featured-list {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.news-latest-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.news-upcoming-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.news-featured-list .news-item,
+.news-compact-list .news-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.news-featured-list .news-item {
+  padding: 0;
+}
+
+.news-featured-list .news-item:first-child:nth-last-child(n + 3) {
+  grid-row: span 2;
+}
+
+.news-featured-list .news-item:only-child,
+.news-compact-list .news-item:only-child {
+  grid-column: 1 / -1;
+}
+
+.news-portrait,
+.news-thumbnail {
+  float: right;
+  height: auto;
+  border-radius: 0;
+  margin: 0 0 8px 16px;
+}
+
+.news-portrait {
+  width: clamp(64px, 8vw, 88px);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.news-thumbnail {
+  width: clamp(80px, 12vw, 132px);
+  object-fit: contain;
+}
+
+.news-logo {
+  float: none;
+  width: var(--news-logo-width, 72px);
+  height: 64px;
+  max-height: 64px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.news-item > div:has(> .news-logo) {
+  --news-logo-width: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--news-logo-width);
+  grid-template-rows: auto auto auto auto;
+  column-gap: 16px;
+}
+
+.news-item > div:has(> .news-logo) > .news-item-meta {
+  grid-column: 1 / -1;
+}
+
+.news-item > div:has(> .news-logo) > .news-logo {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  justify-self: center;
+}
+
+.news-item > div:has(> .news-logo) > :is(.news-title, p) {
+  grid-column: 1;
+}
+
+.news-item > div:has(> .news-logo) > :is(.news-link, .news-links) {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+.news-item > div:has(> .news-logo) > a {
+  justify-self: start;
+}
+
+.news-item > div:has(> .news-logo--wide) {
+  --news-logo-width: clamp(96px, 12vw, 120px);
+}
+
+.news-item > div:has(> .news-logo--jei) {
+  --news-logo-width: clamp(112px, 16vw, 160px);
+}
+
+.news-latest-list .news-item > div:has(> .news-logo),
+.news-featured-list .news-item:not([data-category="organized-events"]) > div:has(> :is(.news-logo, .news-portrait, .news-cover)) {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) min(35%, var(--news-logo-width, 88px));
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 16px;
+}
+
+.news-latest-list .news-item > div:has(> .news-logo) > .news-item-meta,
+.news-featured-list .news-item:not([data-category="organized-events"]) > div:has(> :is(.news-logo, .news-portrait, .news-cover)) > .news-item-meta {
+  grid-column: 1 / -1;
+}
+
+.news-latest-list .news-item > div:has(> .news-logo) > :is(.news-title, p),
+.news-featured-list .news-item:not([data-category="organized-events"]) > div:has(> :is(.news-logo, .news-portrait, .news-cover)) > :is(.news-title, p) {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.news-latest-list .news-item > div:has(> .news-logo) > .news-logo,
+.news-featured-list .news-item:not([data-category="organized-events"]) > div:has(> :is(.news-logo, .news-portrait, .news-cover)) > :is(.news-logo, .news-portrait, .news-cover) {
+  float: none;
+  grid-column: 2;
+  grid-row: 4;
+  max-width: 100%;
+  margin: 0;
+  align-self: end;
+  justify-self: end;
+  object-position: right bottom;
+}
+
+.news-latest-list .news-item > div:has(> .news-logo) > :is(.news-link, .news-links),
+.news-featured-list .news-item:not([data-category="organized-events"]) > div:has(> :is(.news-logo, .news-portrait, .news-cover)) > :is(.news-link, .news-links) {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+}
+
+.news-logo--dark {
+  background: #132b4a;
+  padding: 6px;
+}
+
+.news-item > div:has(> .news-logo--uc3m) {
+  --news-logo-width: 160px;
+}
+
+.news-latest-list .news-item > div:has(> .news-logo--uc3m) {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+.news-latest-list .news-item > div:has(> .news-logo--uc3m) > .news-link {
+  white-space: nowrap;
+}
+
+.news-logo--uc3m {
+  height: auto;
+  filter: brightness(0);
+  opacity: 0.85;
+}
+
+.news-logo--columbia {
+  height: 36px;
+  object-fit: cover;
+}
+
+.news-logo--jei {
+  object-fit: contain;
+  object-position: center;
+}
+
+.news-cover {
+  width: auto;
+  max-width: 72px;
+  max-height: 96px;
+}
+
+.news-outlets {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.news-outlets img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.news-featured-list .news-workshop {
+  display: none;
+}
+
+.news-feature-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.news-featured-list .news-item > div {
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.news-compact-list .news-item {
+  padding: 22px;
+}
+
+:is(.news-featured-list, .news-compact-list) .news-item-meta {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+:is(.news-featured-list, .news-compact-list) .news-date {
+  margin-left: auto;
+  padding: 0;
+  font-size: 12px;
+}
+
+:is(.news-featured-list, .news-compact-list) .news-location {
+  order: 1;
+  flex-basis: 100%;
+}
+
+:is(.news-featured-list, .news-compact-list) .news-date span {
+  display: inline;
+  margin-right: 4px;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+:is(.news-featured-list, .news-compact-list) .news-link {
+  margin-top: 12px;
+}
+
+.news-archive {
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+
+.news-years {
+  display: grid;
+  gap: 12px;
+}
+
+.news-year {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+
+.news-year-summary {
+  padding: 16px 20px;
+  font-size: 20px;
+  font-weight: var(--weight-link);
+  color: var(--ink-strong);
+  cursor: pointer;
+}
+
+.news-year-summary:hover {
+  background: var(--soft);
+  border-radius: var(--card-radius);
+}
+
+.news-year-count {
+  float: right;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.news-year .news-list {
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.news-toolbar[hidden],
+.news-groups[hidden],
+.news-group[hidden],
+.news-year[hidden],
+.news-list[hidden] {
+  display: none;
+}
+
+.news-item {
+  --news-accent: var(--blue);
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(24px, 2.4vw, 34px);
+  border-left: 3px solid var(--news-accent);
+}
+
+.news-item:hover {
+  border-color: var(--news-accent);
+}
+
+.news-item[hidden] {
+  display: none;
+}
+
+.news-year .news-item {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 22px;
+}
+
+.news-year .news-item-meta {
+  margin-bottom: 6px;
+}
+
+.news-year .news-item p {
+  margin-top: 6px;
+}
+
+.news-year .news-link {
+  margin-top: 10px;
+}
+
+.news-item[data-category="organized-events"] {
+  --news-accent: #d97b7b;
+}
+
+.news-item[data-category="presentations"] {
+  --news-accent: var(--orange);
+}
+
+.news-item[data-category="grants"] {
+  --news-accent: #537087;
+}
+
+.news-item[data-category="media"] {
+  --news-accent: #8b5cf6;
+}
+
+.news-item[data-category="publications"] {
+  --news-accent: #159e8c;
+}
+
+.news-item[data-category="people"] {
+  --news-accent: #3062ff;
+}
+
+.news-item[data-category="research-visits"] {
+  --news-accent: #68834f;
 }
 
 .news-date {
-  padding-top: 3px;
+  padding-top: 1px;
   font-size: var(--font-size-date);
   font-weight: var(--weight-link);
+  color: var(--muted);
+}
+
+.news-date span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--news-accent);
+}
+
+.news-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.news-category {
+  font-size: 11px;
+  font-weight: var(--weight-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--news-accent);
+}
+
+.news-location {
+  font-size: 12px;
   color: var(--muted);
 }
 
 /* News titles are smaller than main section headings. */
 .news-title {
   margin-bottom: 0;
-  font-size: var(--font-size-card-title);
+  font-size: 17px;
+}
+
+.news-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: var(--weight-link);
+  color: var(--blue);
+}
+
+.news-link span {
+  transition: transform 150ms ease;
+}
+
+.news-link:hover,
+.news-link:focus {
+  color: var(--ink-strong);
+}
+
+.news-link:hover span,
+.news-link:focus span {
+  transform: translateX(3px);
+}
+
+.news-empty {
+  margin: 0;
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--soft);
+  border-radius: var(--card-radius);
 }
 
 /* ==========================================================================
@@ -960,6 +1575,10 @@ h3 {
 
 .event-section-heading {
   margin-bottom: 20px;
+}
+
+.event-section-heading h1 {
+  font-size: var(--font-size-listing-title);
 }
 
 .event-section-heading--past {
@@ -1081,7 +1700,7 @@ h3 {
 
 .event-details dd {
   margin: 0;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .event-link {
@@ -1166,8 +1785,6 @@ h3 {
 
 @media (min-width: 1600px) {
   :root {
-    --header-uzh-logo-height:
-      clamp(44px, calc(20px + 1.25vw), 52px);
     --font-size-eyebrow:
       clamp(13px, calc(10px + 0.16vw), 14px);
     --erc-logo-height: 65px;
@@ -1214,9 +1831,9 @@ h3 {
     height: 118px;
   }
 
-  /* Publication typography scales continuously across desktop widths. */
-  .publication-section-title {
-    font-size: clamp(22px, calc(17px + 0.35vw), 26px);
+  /* Publications, News and Events headings scale across desktop widths. */
+  :root {
+    --font-size-listing-title: clamp(22px, calc(17px + 0.35vw), 26px);
   }
 
   .publication-card {
@@ -1315,31 +1932,11 @@ h3 {
 
 /* ==========================================================================
    15. RESPONSIVE / MOBILE LAYOUT
-   Everything below applies only to screens 860px wide or narrower.
+   The compact header also applies to touch devices without hover.
    ========================================================================== */
 
-/* Move the menu to a second row before the combined logos and links become
- * crowded. Change 1050px if you want this transition earlier or later. */
-@media (max-width: 1050px) {
-  .nav-wrap {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-
-  .nav {
-    width: 100%;
-    margin-left: 0;
-    padding-bottom: 2px;
-    overflow-x: auto;
-  }
-
-  .nav a.active::after {
-    bottom: -7px;
-  }
-}
-
-@media (max-width: 860px) {
-  /* Replace the horizontally scrolling link row with a compact, accessible
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+  /* Replace the desktop navigation with a compact, accessible
    * dropdown menu on phones and small tablets. */
   .nav-wrap {
     display: grid;
@@ -1351,16 +1948,11 @@ h3 {
 
   .header-logos {
     min-width: 0;
-    gap: clamp(10px, 2.5vw, 20px);
   }
 
   .logo-full {
     width: clamp(128px, 40vw, 170px);
     max-width: none;
-  }
-
-  .header-uzh-logo {
-    height: clamp(27px, 7vw, 34px);
   }
 
   .nav-toggle {
@@ -1431,7 +2023,9 @@ h3 {
     gap: 0;
     margin: 0;
     padding: 4px 0 0;
-    overflow: visible;
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);
+    overflow: auto;
     border-top: 1px solid var(--line);
   }
 
@@ -1444,12 +2038,13 @@ h3 {
     animation: nav-menu-in 150ms ease-out;
   }
 
-  .nav a {
+  .nav > a,
+  .nav-dropdown > a {
     padding: 11px 10px;
     border-bottom: 1px solid var(--line);
   }
 
-  .nav a:last-child {
+  .nav > a:last-child {
     border-bottom: 0;
   }
 
@@ -1459,6 +2054,21 @@ h3 {
 
   .nav a.active::after {
     display: none;
+  }
+
+  .nav-dropdown-menu {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nav-dropdown-menu a {
+    padding: 10px 10px 10px 28px;
   }
 
   @keyframes nav-menu-in {
@@ -1472,7 +2082,9 @@ h3 {
       transform: translateY(0);
     }
   }
+}
 
+@media (max-width: 860px) {
   /* Home stacks at this width and no longer gains extra spacing from vertical
    * centering beside the illustration, so About returns to the shared 20px. */
   .about-section {
@@ -1520,31 +2132,74 @@ h3 {
 
   .news-item {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .news-year .news-item {
+    grid-template-columns: 1fr;
     gap: 8px;
+    padding: 16px;
+  }
+
+  .news-featured-list,
+  .news-compact-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news-featured-list .news-item:first-child:nth-last-child(n + 3) {
+    grid-row: auto;
+  }
+
+  .news-toolbar {
+    align-items: flex-start;
+  }
+
+  .news-count {
+    padding-top: 10px;
   }
 
   .funding-logos {
     justify-content: center;
+    gap: 16px 20px;
   }
 }
 
-/* Extra-small screens: keep the logos and compact toggle on one row. */
+/* Extra-small screens: keep the logo and compact toggle on one row. */
 @media (max-width: 620px) {
   .nav-wrap {
     gap: 10px;
   }
 
-  .logo-full {
-    width: clamp(128px, 40vw, 170px);
-    max-width: none;
+  .person {
+    gap: 14px;
   }
 
-  .header-logos {
-    gap: clamp(10px, 2.5vw, 20px);
+  .person .avatar {
+    width: clamp(78px, 24vw, 110px);
+    height: clamp(78px, 24vw, 110px);
   }
 
-  .header-uzh-logo {
-    height: clamp(27px, 7vw, 34px);
+  .news-toolbar {
+    display: block;
+  }
+
+  .news-count {
+    margin-top: 12px;
+    padding-top: 0;
+  }
+
+  .news-filter {
+    min-height: 40px;
+    padding: 8px 12px;
+    max-width: 100%;
+  }
+
+  .news-filter-field {
+    min-width: 0;
+  }
+
+  .news-year .news-list {
+    padding: 0 8px 8px;
   }
 
   .publication-card {
@@ -1580,6 +2235,17 @@ h3 {
 
   .recode-intro .lead {
     text-align: left;
+  }
+
+  .project-detail-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .project-detail-meta .status {
+    padding-left: 0;
+    border-left: 0;
   }
 
   .recode-funding-logo {

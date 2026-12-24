@@ -3,17 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>News | Digital Markets & Media Lab</title>
-  <meta name="description" content="News, announcements, and research updates from the Digital Markets & Media Lab.">
-  <link rel="stylesheet" href="style.css?v=21">
-  <script src="nav.js?v=1" defer></script>
+  <title>News | Digital Markets &amp; Media Lab</title>
+  <meta name="description" content="Events, awards, grants, media mentions, publications, and other news from the Digital Markets &amp; Media Lab.">
+  <link rel="stylesheet" href="style.css?v=61">
+  <script src="nav.js?v=3" defer></script>
+  <script src="news.js?v=6" defer></script>
 </head>
-<body class="listing-page">
-    <header class="site-header">
+<body class="listing-page news-page">
+  <header class="site-header">
     <div class="nav-wrap">
-      <div class="header-logos"><a href="index.html" aria-label="Digital Markets and Media Lab home"><img class="logo-full" src="assets/dm2-logo-full.png" alt="Digital Markets & Media Lab logo"></a><img class="header-uzh-logo" src="assets/uzh-logo.svg" alt="University of Zurich"></div>
+      <div class="header-logos"><a href="index.html" aria-label="Digital Markets and Media Lab home"><img class="logo-full" src="assets/dm2-logo-full.png" alt="Digital Markets &amp; Media Lab logo"></a></div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Toggle main navigation"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
-      <nav class="nav" id="main-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="team.html">Team</a><a href="publications.html">Publications</a><!-- <a class="active" href="news.html">News</a> --><a href="events.html">Events</a><a href="recode.html">RECODE</a><a href="about.html">About</a></nav>
+      <nav class="nav" id="main-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <div class="nav-dropdown">
+          <a href="publications.html#top">Publications</a>
+          <div class="nav-dropdown-menu">
+            <a href="publications.html#journal-publications">Published Papers</a>
+            <a href="publications.html#working-papers">Working Papers</a>
+            <a href="publications.html#work-in-progress">Work in Progress</a>
+          </div>
+        </div>
+        <a class="active" href="news.html" aria-current="page">News</a>
+        <a href="events.html">Events</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
   </header>
 
@@ -21,26 +37,970 @@
     <section class="page-title">
       <div class="container">
         <div class="eyebrow">News</div>
-        <!-- <h1>Latest from the Lab</h1> -->
+        <h1>Latest from the lab</h1>
+        <p class="news-intro">Research milestones, events and media coverage from the Digital Markets &amp; Media Lab.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container news-list">
-        <!-- Duplicate an article below to add another news item. Keep the newest item first. -->
-        <article class="card news-item">
-          <time class="news-date" datetime="2026-06-14">June 14, 2026</time>
-          <div>
-            <h2 class="news-title">News updates coming soon</h2>
-            <p>This page will feature announcements about new research, publications, grants, presentations, and other activities at the DM² Lab.</p>
-          </div>
-        </article>
+    <section class="section news-section" aria-labelledby="news-archive-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="news-archive-title">News updates</h2>
+        <div class="news-list" data-news-source>
+          <!-- Keep news items in reverse chronological order. Set data-category
+               for filtering and data-event-end to the final day of multi-day
+               events. Add data-ongoing to a current research visit to keep it in
+               Latest News, and remove it when the visit ends. Set data-featured
+               to a number to pin a story in Highlights, with 1 appearing first.
+               An optional data-feature-image and
+               data-feature-alt display a photo on the featured card. -->
+          <article class="card news-item" data-category="organized-events" data-event-end="2027-06-01">
+            <time class="news-date" datetime="2027-05-31"><span>May</span>31-Jun 1, 2027</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Event organization</span><span class="status">Forthcoming</span></div>
+              <h3 class="news-title">10th Economics of Media Bias Workshop at UZH</h3>
+              <p>The workshop will bring together researchers studying the causes and consequences of media bias. Submissions are open until January 31, 2027.</p>
+              <div class="news-links">
+                <a class="news-link" href="events.html#media-bias-workshop-2027">View event details <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="organized-events" data-event-end="2027-03-16">
+            <time class="news-date" datetime="2027-03-14"><span>Mar</span>14-16, 2027</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Event organization</span><span class="status">Forthcoming</span></div>
+              <h3 class="news-title">Digital Economy Workshop 2027 at UZH</h3>
+              <p>The DM² Lab will host the ninth Digital Economy Workshop at the University of Zurich. The call for papers and event details are now available.</p>
+              <a class="news-link" href="events.html#digital-economy-workshop-2027">View event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations" data-event-end="2026-12-11">
+            <time class="news-date" datetime="2026-12-10"><span>Dec</span>10-11, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Luxembourg City, Luxembourg</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-liser.jpg" alt="IZA Network and LISER" loading="lazy">
+              <h3 class="news-title">Inaugural IZA@LISER Conference in Labour Economics</h3>
+              <p>Javier Gonzalez presented “Does Watching Women Work, Work? The Effect of Television on Female Labor Outcomes”.</p>
+              <a class="news-link" href="https://www.liser.lu/en/events/IZAatLISER2026" target="_blank" rel="noopener noreferrer">View conference website <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-11-24"><span>Nov</span>24, 2026</time>
+            <div> 
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Madrid, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--uc3m" src="assets/news-uc3m-business-administration.png" alt="Universidad Carlos III de Madrid, Department of Business Administration" loading="lazy">
+              <h3 class="news-title">Universidad Carlos III de Madrid Business Seminar</h3>
+              <p>Luis Aguiar presented “Let That Sync In: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://business.uc3m.es/es/seminars/" target="_blank" rel="noopener noreferrer">View seminar series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-11-18"><span>Nov</span>18, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Madrid, Spain</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-cemfi.png" alt="CEMFI" loading="lazy">
+              <h3 class="news-title">Firms, Innovation, Regulation, Markets, and Strategy (FIRMS) Seminar at CEMFI</h3>
+              <p>Luis Aguiar presented “Can Machine Translation Democratize Knowledge Access? Evidence from Wikipedia”.</p>
+              <a class="news-link" href="https://www.cemfi.es/research/seminars/firms.asp" target="_blank" rel="noopener noreferrer">View seminar series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-11-05"><span>Nov</span>5, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Madrid, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-ie.svg" alt="IE Business School" loading="lazy">
+              <h3 class="news-title">IE University Business School Strategy Seminar</h3>
+              <p>Luis Aguiar presented “Can Machine Translation Democratize Knowledge Access? Evidence from Wikipedia”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="research-visits" data-event-end="2026-11">
+            <time class="news-date" datetime="2026-10"><span>Oct–Nov</span>2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Research visit</span><span class="news-location">New York, USA</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-csmap.svg" alt="NYU Center for Social Media, AI, and Politics (CSMAP)">
+              <h3 class="news-title">Marita Freimane visits New York University</h3>
+              <p>Marita Freimane visited NYU’s Center for Social Media, AI, and Politics (CSMAP), where researchers across disciplines investigate the intersection of social media and politics.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="research-visits" data-ongoing>
+            <time class="news-date" datetime="2026-09-01"><span>Sep</span>1, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Research visit</span><span class="news-location">Madrid, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-ie.svg" alt="IE Business School">
+              <h3 class="news-title">Luis Aguiar visits IE University Business School in Madrid</h3>
+              <p>Luis Aguiar is spending the fall 2026 semester at IE Business School as a visiting professor.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="people" data-featured="2">
+            <time class="news-date" datetime="2026-08-01"><span>Aug</span>1, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">People &amp; appointments</span></div>
+              <img class="news-portrait" src="assets/javier_gonzalez.jpg" alt="Javier Gonzalez" width="88" height="88">
+              <h3 class="news-title">Javier Gonzalez joins the DM² Lab as a postdoc</h3>
+              <p>Javier joins the University of Zurich and DM² Lab as a Postdoctoral Researcher, studying the economics of culture and media. Welcome, Javier!</p>
+              <a class="news-link" href="https://jjgecon.github.io/" target="_blank" rel="noopener noreferrer">Visit Javier’s website <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-06-12"><span>Jun</span>12, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Zurich, Switzerland</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich" loading="lazy">
+              <h3 class="news-title">UZH Workshop on Digital Platforms</h3>
+              <p>Zhizhong Chen presented “AI Friends with Benefits: Evidence from Replika’s Removal of Erotic Role-Play”.</p>
+              <a class="news-link" href="events.html#workshop-digital-platforms-2026">View the workshop details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="organized-events" data-event-end="2026-06-12" data-featured="1" data-feature-image="assets/workshop_digital_platforms/group.jpeg" data-feature-alt="Participants at the Workshop on Digital Platforms at the University of Zurich">
+            <time class="news-date" datetime="2026-06-11"><span>Jun</span>11–12, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Event organization</span></div>
+              <img class="news-thumbnail news-workshop" src="assets/workshop_digital_platforms/group.jpeg" alt="Participants at the Workshop on Digital Platforms at the University of Zurich">
+              <h3 class="news-title">Workshop on Digital Platforms held at UZH</h3>
+              <p>The lab welcomed researchers to the University of Zurich for two days of presentations and discussion on digital platforms.</p>
+              <a class="news-link" href="events.html#workshop-digital-platforms-2026">See the event recap <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-06-09"><span>Jun</span>9, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Zurich, Switzerland</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich" loading="lazy">
+              <h3 class="news-title">UZH Executive Education Graduation Ceremony</h3>
+              <p>Luis Aguiar presented “Digital Economics: What Music Streaming Can Teach us About Economics and Life”.</p>
+              <div class="news-links">
+                <a class="news-link" href="https://www.executive-education.uzh.ch/de/management/news/semesterabschluss-themenabend-diplomfeier.html" target="_blank" rel="noopener noreferrer">Read the event recap <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-05-21"><span>May</span>21, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Online</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-pec.svg" alt="Creative Industries Policy and Evidence Centre" loading="lazy">
+              <h3 class="news-title">Creative Industries Policy and Evidence Centre Seminar</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://pec.ac.uk/event_entries/let-that-sync-in-music-reuse/" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2026-04-28"><span>Apr</span>28, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Milan, Italy</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide news-logo--dark" src="assets/news-bocconi.svg" alt="Bocconi University" loading="lazy">
+              <h3 class="news-title">Bocconi University Marketing Seminar</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://marketing.unibocconi.eu/events/countervailing-platform-power-spotify-and-major-record-labels" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="research-visits">
+            <time class="news-date" datetime="2026-03"><span>Mar</span>2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Research visit</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-wzb.svg" alt="WZB Berlin Social Science Center">
+              <h3 class="news-title">Marita Freimane joins the WZB Berlin Social Science Center as a visiting researcher</h3>
+              <p>WZB announced Marita Freimane’s visiting researcher appointment with its Information, Incentives, Inequality research group through December 2026, focusing on digital news markets and online toxicity.</p>
+              <a class="news-link" href="https://bibliothek.wzb.eu/fulltext/journal-vt/wzb-mitteilungen/wm2026_191.pdf#page=46" target="_blank" rel="noopener noreferrer">Read the WZB announcement (PDF) <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="people">
+            <time class="news-date" datetime="2026-02-01"><span>Feb</span>1, 2026</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">People &amp; appointments</span></div>
+              <img class="news-portrait" src="assets/barbara_golebska.jpg" alt="Barbara Gołębska" width="88" height="88">
+              <h3 class="news-title">Barbara Gołębska joins the DM² Lab as a research assistant</h3>
+              <p>Barbara joins the team to support its empirical research projects. Welcome, Barbara!</p>
+              <a class="news-link" href="team.html#barbara-golebska">Learn more about Barbara <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="grants">
+            <time class="news-date" datetime="2026"><span>2026</span></time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Grant</span></div>
+              <img class="news-thumbnail news-logo" src="assets/LOGO_ERC-FLAG_EU.png" alt="European Research Council">
+              <h3 class="news-title">RECODE research program begins</h3>
+              <p>The ERC-supported project “Rethinking Copyright Policy in the Digital Age: Balancing Incentives for Creation and Access” runs from 2026 to 2031.</p>
+              <a class="news-link" href="projects.html#recode">Explore RECODE <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="grants" data-featured="4">
+            <time class="news-date" datetime="2025-12-09"><span>Dec</span>9, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Grant</span></div>
+              <img class="news-thumbnail news-logo" src="assets/LOGO_ERC-FLAG_EU.png" alt="European Research Council">
+              <h3 class="news-title">Luis Aguiar receives an ERC Consolidator Grant</h3>
+              <p>The European Research Council awarded Luis Aguiar a Consolidator Grant for RECODE, a project examining how copyright policy affects the production and reuse of creative works and news in digital markets.</p>
+              <a class="news-link" href="https://erc.europa.eu/news-events/news/erc-2025-consolidator-grants-results" target="_blank" rel="noopener noreferrer">View the ERC grant results <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-11-04"><span>Nov</span>4, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Hong Kong</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-cuhk.png" alt="Chinese University of Hong Kong, Department of Economics" loading="lazy">
+              <h3 class="news-title">CUHK Economics Seminar</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-11-03"><span>Nov</span>3, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Hong Kong</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-hku.svg" alt="University of Hong Kong" loading="lazy">
+              <h3 class="news-title">HKU Business School OrgEcon Seminar</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://www.orgecon.hku.hk/seminars/" target="_blank" rel="noopener noreferrer">View the event series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="research-visits" data-event-end="2025-12">
+            <time class="news-date" datetime="2025-11"><span>Nov–Dec</span>2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Research visit</span><span class="news-location">New York, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-stern.png" alt="NYU Stern School of Business">
+              <h3 class="news-title">Marita Freimane visits NYU Stern</h3>
+              <p>Marita Freimane spent November and December 2025 as a visiting researcher in the Economics Department at New York University’s Stern School of Business.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-08-30"><span>Aug</span>30, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Valencia, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-earie.png" alt="European Association for Research in Industrial Economics" loading="lazy">
+              <h3 class="news-title">52nd EARIE Conference</h3>
+              <p>Luis Aguiar presented “Platform Power Struggle: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://earie.org/earie-2025-valencia/" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-08-15"><span>Aug</span>15, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Stanford, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-stanford.png" alt="Stanford University" loading="lazy">
+              <h3 class="news-title">Stanford Institute for Theoretical Economics Gender Workshop</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <a class="news-link" href="https://economics.stanford.edu/events/site-2025/session-11-gender" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-07-25"><span>Jul</span>25, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Copenhagen, Denmark</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-aom.png" alt="Academy of Management" loading="lazy">
+              <h3 class="news-title">85th Annual Meeting of the Academy of Management</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://program.aom.org/2025/" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-06-26"><span>Jun</span>26, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Mannheim, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/ZEW_Logo.png" alt="ZEW Mannheim" loading="lazy">
+              <h3 class="news-title">23rd ZEW Conference on the Economics of ICT</h3>
+              <p>Luis Aguiar presented “Off-Platform Tracking and Data Externalities”.</p>
+              <a class="news-link" href="https://www.zew.de/fileadmin/FTP/veranstaltungen/ICT2025/Program_ICT2025.pdf#page=2" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-06-20"><span>Jun</span>20, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Barcelona, Spain</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-bse.png" alt="Barcelona School of Economics" loading="lazy">
+              <h3 class="news-title">Digital Economics Workshop at the BSE Summer Forum</h3>
+              <p>Luis Aguiar presented “Off-Platform Tracking and Data Externalities”.</p>
+              <a class="news-link" href="https://events.bse.eu/live/files/5451-sf2025-program-digital-economics" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-06-18"><span>Jun</span>18, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Barcelona, Spain</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-bse.png" alt="Barcelona School of Economics" loading="lazy">
+              <h3 class="news-title">7th Economics of Platforms Workshop at the BSE Summer Forum</h3>
+              <p>Luis Aguiar presented “Platform Power Struggle: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://events.bse.eu/live/files/5482-sf2025-program-economics-of-platforms-workshop" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="people">
+            <time class="news-date" datetime="2025-06-01"><span>Jun</span>1, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">People &amp; appointments</span></div>
+              <img class="news-thumbnail news-logo" src="assets/ZEW_Logo.png" alt="ZEW Mannheim">
+              <h3 class="news-title">Luis Aguiar appointed Research Associate at ZEW Mannheim</h3>
+              <p>Luis Aguiar was appointed as a Research Associate within the Digital Economy research unit at ZEW Mannheim.</p>
+              <a class="news-link" href="https://www.zew.de/en/team/lag" target="_blank" rel="noopener noreferrer">View Luis Aguiar’s ZEW profile <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-05-29"><span>May</span>29, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">London, UK</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-eaye.png" alt="European Association of Young Economists" loading="lazy">
+              <h3 class="news-title">29th European Association of Young Economists Meeting</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <a class="news-link" href="https://www.eaye.info/eayeam/past-editions/2025-edition/program" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-05-08"><span>May</span>8, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Frankfurt, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-mediabias.svg" alt="Economics of Media Bias Workshop" loading="lazy">
+              <h3 class="news-title">8th Economics of Media Bias Workshop</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <a class="news-link" href="https://mediabiasworkshop.org/event/8th-economics-of-media-bias-workshop/" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-04-12"><span>Apr</span>12, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Palaiseau, France</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-telecom.png" alt="Télécom Paris, Institut Polytechnique de Paris" loading="lazy">
+              <h3 class="news-title">16th Paris Conference on Digital Economics</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <a class="news-link" href="https://www.digitaleconomics-paris.fr/conference-2027/conference-2025" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-04-04"><span>Apr</span>4, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">San Diego, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-ucsd.png" alt="University of California San Diego" loading="lazy">
+              <h3 class="news-title">Workshop on Platform Analytics at UC San Diego</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <div class="news-links">
+                <a class="news-link" href="https://platformanalytics.org/" target="_blank" rel="noopener noreferrer">View the workshop programme <span aria-hidden="true">→</span></a>
+                <a class="news-link" href="https://www.youtube.com/watch?v=OlBpdp_7UX8" target="_blank" rel="noopener noreferrer">Watch the presentation <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations" data-event-end="2025-03-25">
+            <time class="news-date" datetime="2025-03-24"><span>Mar</span>24–25, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentations</span><span class="news-location">Berlin, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-diw.png" alt="DIW Berlin" loading="lazy">
+              <h3 class="news-title">2025 Digital Economy Workshop</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <p>Luis Aguiar presented “Platform Power Struggle: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://www.digitalecon.org/workshop/berlin-2025" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="media">
+            <time class="news-date" datetime="2025-02-17"><span>Feb</span>17, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Media</span></div>
+              <img class="news-thumbnail news-logo" src="assets/sfr_kultur.jpg" alt="SRF Kultur">
+              <h3 class="news-title">Luis Aguiar interviewed by SRF Kultur</h3>
+              <p>On SRF’s culture podcast, Luis Aguiar discussed the role of music streaming services in reshaping the music business.</p>
+              <a class="news-link" href="https://avenue.argusdatainsights.ch/Article/AvenueClip?aboNrIntern=1070143&amp;avenueGUID=8f948f72b8bc48c0971413bae349266c&amp;dateitypId=4&amp;herkunftOriginalId=94821312" target="_blank" rel="noopener noreferrer">Listen to the interview excerpt <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2025-01-05"><span>Jan</span>5, 2025</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">San Francisco, USA</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-aea.svg" alt="American Economic Association" loading="lazy">
+              <h3 class="news-title">ASSA Annual Meeting</h3>
+              <p>Marita Freimane presented “Gender Bias, Feedback, and Productivity”.</p>
+              <a class="news-link" href="https://www.aeaweb.org/Annual_Meeting/assa_programs/ASSA_2025_by_association.pdf#page=95" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-12-13"><span>Dec</span>13, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Paris, France</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-culture.png" alt="French Ministry of Culture" loading="lazy">
+              <h3 class="news-title">French Ministry of Culture’s 8th Cultural Economics Day</h3>
+              <p>Luis Aguiar presented “Plateformes et lutte de pouvoir : comment Spotify utilise les playlists pour défier les majors”.</p>
+              <a class="news-link" href="https://www.culture.gouv.fr/espace-documentation/departement-des-etudes-de-la-prospective-des-statistiques-et-de-la-documentation-deps/rencontres-du-deps/huitieme-journee-d-economie-de-la-culture" target="_blank" rel="noopener noreferrer">View the conference programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="media">
+            <time class="news-date" datetime="2024-12-01"><span>Dec</span>1, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Media</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-fast-company.svg" alt="Fast Company">
+              <h3 class="news-title"><em>Fast Company</em> covers Marita Freimane’s research</h3>
+              <p>Marita Freimane’s paper “Gender Bias, Feedback, and Productivity” was featured in an article examining the effects of a change to YouTube’s design.</p>
+              <div class="news-links">
+                <a class="news-link" href="https://www.fastcompany.com/91235795/this-tiny-youtube-design-tweak-made-the-website-a-more-palatable-place-for-women" target="_blank" rel="noopener noreferrer">Read the Fast Company article <span aria-hidden="true">→</span></a>
+                <a class="news-link" href="https://drive.google.com/file/d/1Sqb1o-anBH5i0qTnB3M2dQY64Bx154K9/view" target="_blank" rel="noopener noreferrer">Read the research paper <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="media">
+            <time class="news-date" datetime="2024-11-26"><span>Nov</span>26, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Media</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich">
+              <h3 class="news-title">UZH News features Luis Aguiar’s research on music streaming</h3>
+              <p>In “Gatekeeper of the Music World,” Luis Aguiar discusses how Spotify’s playlists shape music discovery, promote independent artists and influence competition in the recorded music industry.</p>
+              <a class="news-link" href="https://www.news.uzh.ch/en/articles/news/2024/streaming-platforms.html" target="_blank" rel="noopener noreferrer">Read the UZH News article <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-10-26"><span>Oct</span>26, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Munich, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/cesifo_logo.jpg" alt="CESifo" loading="lazy">
+              <h3 class="news-title">CESifo Conference on the Economics of Digitization</h3>
+              <p>Luis Aguiar presented “Platform Power Struggle: Spotify and the Major Record Labels”.</p>
+              <a class="news-link" href="https://www.ifo.de/en/cesifo/event/2024-10-25/cesifo-area-conference-economics-digitization-2024" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-09-17"><span>Sep</span>17, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Zurich, Switzerland</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich" loading="lazy">
+              <h3 class="news-title">UZH Business Economics Research Seminar</h3>
+              <p>Marita Freimane presented “Platform Design, Harassment, and Productivity”.</p>
+              <a class="news-link" href="https://www.business.uzh.ch/dam/jcr%3Ad30d1b57-3c91-4f09-ba0e-0b684b0e5001/Liste%20Vortr%C3%A4geHS24.pdf#page=1" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="publications">
+            <time class="news-date" datetime="2024-09-15"><span>Sep</span>15, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Publication</span></div>
+              <img class="news-thumbnail news-cover" src="assets/journal_covers/marketing_science_cover.png" alt="Marketing Science journal cover">
+              <h3 class="news-title">Luis Aguiar’s paper accepted by <em>Marketing Science</em></h3>
+              <p>“Bad Apples on Rotten Tomatoes: Critics, Crowds, and Gender Bias in Product Ratings” was accepted in September 2024 and subsequently appeared in volume 45 of <em>Marketing Science</em>.</p>
+              <a class="news-link" href="https://doi.org/10.1287/mksc.2023.0236" target="_blank" rel="noopener noreferrer">Read the published paper <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-09-12"><span>Sep</span>12, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Pisa, Italy</span></div>
+              <img class="news-thumbnail news-logo" src="assets/epip.jpg" alt="EPIP">
+              <h3 class="news-title">EPIP 2024 Conference</h3>
+              <p>Luis Aguiar participated in the roundtable “Blurred Lines: Data Governance, Data Ownership and Intellectual Property Rights”.</p>
+              <div class="news-links">
+                <a class="news-link" href="https://epip2024.eu/roundtables/" target="_blank" rel="noopener noreferrer">View the roundtable programme <span aria-hidden="true">→</span></a>
+                <a class="news-link" href="https://www.epip.eu/" target="_blank" rel="noopener noreferrer">Visit EPIP <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-09-06"><span>Sep</span>6, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Seville, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--jei" src="assets/JEI_2024_Sevilla.png" alt="Jornadas de Economía Industrial 2024, Seville" loading="lazy">
+              <h3 class="news-title">XXXVIII Jornadas de Economía Industrial</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://editorialexpress.com/conference/JEI2024/program/JEI2024.html" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-08-31"><span>Aug</span>31, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Amsterdam, Netherlands</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-earie.png" alt="European Association for Research in Industrial Economics" loading="lazy">
+              <h3 class="news-title">51st EARIE Conference</h3>
+              <p>Marita Freimane presented “Platform Design, Harassment, and Productivity”.</p>
+              <a class="news-link" href="https://earie.org/earie-2024-amsterdam/" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-07-15"><span>Jul</span>15, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Boston, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide news-logo--dark" src="assets/news-bu.png" alt="Boston University Questrom School of Business" loading="lazy">
+              <h3 class="news-title">Platform Strategy Research Symposium PhD Consortium</h3>
+              <p>Marita Freimane presented “Platform Design, Harassment, and Productivity”.</p>
+              <a class="news-link" href="https://questromworld.bu.edu/platformstrategy/home-2024/" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations" data-event-end="2024-06-28">
+            <time class="news-date" datetime="2024-06-27"><span>Jun</span>27–28, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentations</span><span class="news-location">Mannheim, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/ZEW_Logo.png" alt="ZEW Mannheim" loading="lazy">
+              <h3 class="news-title">22nd ZEW Conference on the Economics of ICT</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <p>Marita Freimane presented “Platform Design, Harassment, and Productivity”.</p>
+              <a class="news-link" href="https://www.zew.de/en/events-and-professional-training/detail/22nd-zew-conference-on-the-economics-of-information-and-communication-technologies/4226" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-06-13"><span>Jun</span>13, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Barcelona, Spain</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-bse.png" alt="Barcelona School of Economics" loading="lazy">
+              <h3 class="news-title">Digital Economics Workshop at the BSE Summer Forum</h3>
+              <p>Marita Freimane presented “Platform Design, Harassment, and Productivity”.</p>
+              <a class="news-link" href="https://events.bse.eu/live/files/4944-sf2024-program-digital-economics" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-06-04"><span>Jun</span>4, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Zurich, Switzerland</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich" loading="lazy">
+              <h3 class="news-title">UZH Workshop on Opportunities of Digital Transformation for Sports</h3>
+              <p>Luis Aguiar presented “Platforms as the Basis for Value Creation”.</p>
+              <a class="news-link" href="https://www.crsa.uzh.ch/en/news/Chancen-der-digitalen-Transformation-im-Sport.html" target="_blank" rel="noopener noreferrer">View the organiser’s workshop recap <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-05-24"><span>May</span>24, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Munich, Germany</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-msi.png" alt="Munich Summer Institute" loading="lazy">
+              <h3 class="news-title">2024 Munich Summer Institute</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://www.munich-summer-institute.org/past-conferences" target="_blank" rel="noopener noreferrer">View the event series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="people">
+            <time class="news-date" datetime="2024-05-13"><span>May</span>13, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">People &amp; appointments</span></div>
+              <img class="news-thumbnail news-logo" src="assets/cesifo_logo.jpg" alt="CESifo">
+              <h3 class="news-title">Luis Aguiar joins the CESifo Research Network as a Research Fellow</h3>
+              <p>Luis Aguiar joined the Economics of Digitization Area of the CESifo Research Network as a Research Fellow..</p>
+              <a class="news-link" href="https://www.cesifo.org/en/network-member/aguiar-luis" target="_blank" rel="noopener noreferrer">View the CESifo Research Fellow profile <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-04-23"><span>Apr</span>23, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Munich, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-lmu.svg" alt="LMU Munich" loading="lazy">
+              <h3 class="news-title">ORG Seminar at Institute for Strategy, Technology and Organization (ISTO, LMU Munich)</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-04-03"><span>Apr</span>3, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Online</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-wenlan.gif" alt="Zhongnan University of Economics and Law" loading="lazy">
+              <h3 class="news-title">Wenlan School of Business Seminar</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2024-03-19"><span>Mar</span>19, 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Rotterdam, Netherlands</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-rsm.svg" alt="Rotterdam School of Management, Erasmus University" loading="lazy">
+              <h3 class="news-title">2024 Digital Economy Workshop</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://www.digitalecon.org/workshop/rotterdam-2024" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-12-07"><span>Dec</span>7, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Online</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-itam.png" alt="Instituto Tecnológico Autónomo de México" loading="lazy">
+              <h3 class="news-title">Instituto Tecnológico Autónomo de México Seminar</h3>
+              <p>Luis Aguiar presented “Platform Power Struggle: Spotify and the Major Record Labels, 2017-2020”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-12-02"><span>Dec</span>2, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Munich, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/cesifo_logo.jpg" alt="CESifo" loading="lazy">
+              <h3 class="news-title">CESifo Conference on the Economics of Digitization</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://www.ifo.de/en/cesifo/event/2023-12-01/cesifo-area-conference-economics-digitization-2023" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="media">
+            <time class="news-date" datetime="2023-12"><span>Dec</span>2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Media</span></div>
+              <img class="news-thumbnail news-cover" src="assets/news-oec.jpg" alt="Oec. Magazine, issue 20">
+              <h3 class="news-title">Luis Aguiar featured in <em>Oec. Magazine</em></h3>
+              <p>The faculty magazine’s professor portrait explores Luis Aguiar’s career, his research into the economics of digital music platforms and the role of music reuse in helping listeners discover songs.</p>
+              <a class="news-link" href="https://www.oec.uzh.ch/en/current/magazine/prof-portrait/luis-aguiar.html" target="_blank" rel="noopener noreferrer">Read the professor portrait <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-11-23"><span>Nov</span>23, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Mannheim, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/ZEW_Logo.png" alt="ZEW Mannheim" loading="lazy">
+              <h3 class="news-title">12th MaCCI Law &amp; Economics Conference on Media Funding</h3>
+              <p>Marita Freimane presented “Substituting Away? The Effect of Platform Bargaining Regulation on Content Display”.</p>
+              <a class="news-link" href="https://www.zew.de/en/events-and-professional-training/detail/12th-macci-law-economics-conference-on-media-funding/4257" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-10-05"><span>Oct</span>5, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Palaiseau, France</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-telecom.png" alt="Télécom Paris, Institut Polytechnique de Paris" loading="lazy">
+              <h3 class="news-title">Paris Seminar Series on Digital Economics</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+              <a class="news-link" href="https://sites.google.com/view/parisdigitaleconomics/archive/invited-seminars-and-jdes-20232024" target="_blank" rel="noopener noreferrer">View the event series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-10-05"><span>Oct</span>5, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">New York, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--columbia" src="assets/news-columbia-business-school.png" alt="Columbia Business School" loading="lazy">
+              <h3 class="news-title">Columbia University Political Economy Colloquium</h3>
+              <p>Marita Freimane presented “Thumbs Up, Thumbs Down: Dislike Attacks and Content Creator Productivity on YouTube”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-09-29"><span>Sep</span>29, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Dublin, Ireland</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-ucd.png" alt="University College Dublin" loading="lazy">
+              <h3 class="news-title">University College Dublin Economics Seminar</h3>
+              <p>Luis Aguiar presented “Let that Sync in: The Effect of Music Reuse on Product Discovery”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-09-14"><span>Sep</span>14, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">New York, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--columbia" src="assets/news-columbia-business-school.png" alt="Columbia Business School" loading="lazy">
+              <h3 class="news-title">Columbia University Industrial Organization Colloquium</h3>
+              <p>Marita Freimane presented “Thumbs Up, Thumbs Down: Dislike Attacks and Content Creator Productivity on YouTube”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-09-07"><span>Sep</span>7, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Bilbao, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--jei" src="assets/JEI_2023_Bilbao.jpg" alt="Jornadas de Economía Industrial 2023, Bilbao" loading="lazy">
+              <h3 class="news-title">XXXVII Jornadas de Economía Industrial</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels, 2017-2020”.</p>
+              <a class="news-link" href="https://editorialexpress.com/conference/JEI2023/program/JEI2023.html" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="people">
+            <time class="news-date" datetime="2023-09-01"><span>Sep</span>1, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">People &amp; appointments</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich">
+              <h3 class="news-title">Luis Aguiar appointed Associate Professor at UZH</h3>
+              <p>The University of Zurich appointed Luis Aguiar as Associate Professor ad personam in Management and Economics of Digital Transformation.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="research-visits" data-event-end="2024-02">
+            <time class="news-date" datetime="2023-09"><span>Sep 2023</span>– Feb 2024</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Research visit</span><span class="news-location">New York, USA</span></div>
+              <img class="news-thumbnail news-logo news-logo--columbia" src="assets/news-columbia-business-school.png" alt="Columbia Business School">
+              <h3 class="news-title">Marita Freimane visits Columbia Business School</h3>
+              <p>Marita Freimane visited the Economics Division at Columbia Business School from September 2023 to February 2024.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-07-07"><span>Jul</span>7, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Mannheim, Germany</span></div>
+              <img class="news-thumbnail news-logo" src="assets/ZEW_Logo.png" alt="ZEW Mannheim" loading="lazy">
+              <h3 class="news-title">21st ZEW Conference on the Economics of ICT</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels, 2017-2020”.</p>
+              <a class="news-link" href="https://www.zew.de/fileadmin/FTP/veranstaltungen/ICT2023/Program_ICT2023.pdf#page=6" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations" data-event-end="2023-06-25">
+            <time class="news-date" datetime="2023-06-24"><span>Jun</span>24–25, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Wuhan, China</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-ces.png" alt="Chinese Economists Society" loading="lazy">
+              <h3 class="news-title">Chinese Economists Society Annual Conference</h3>
+              <p>Luis Aguiar presented “Digitization and Platform Power in the Content Industries”.</p>
+              <a class="news-link" href="https://www.china-ces.org/Conferences/ConferenceDefault.aspx?ID=3054" target="_blank" rel="noopener noreferrer">View the conference website <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-06-09"><span>Jun</span>9, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Mallorca, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-uib.svg" alt="Universitat de les Illes Balears" loading="lazy">
+              <h3 class="news-title">Universitat de les Illes Balears Applied Economics Seminar</h3>
+              <p>Luis Aguiar presented “Platform Power Struggle: Spotify and the Major Record Labels, 2017-2020”.</p>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-05-12"><span>May</span>12, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Online</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-jdes.png" alt="Joint Digital Economics Seminar (jDES)" loading="lazy">
+              <h3 class="news-title">Joint Digital Economics Seminar (jDES)</h3>
+              <p>Marita Freimane presented “Thumbs Up, Thumbs Down: Dislike Attacks and Content Creator Productivity on YouTube”.</p>
+              <a class="news-link" href="https://sites.google.com/view/j-des/past-sessions" target="_blank" rel="noopener noreferrer">View the event series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-04-04"><span>Apr</span>4, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Online</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-cepr.svg" alt="Centre for Economic Policy Research" loading="lazy">
+              <h3 class="news-title">CEPR Competition Policy &amp; Media Plurality RPN Joint Event on News Bargaining Codes</h3>
+              <p>Marita Freimane presented “Substituting Away? The Effect of Platform Bargaining Regulation on Content Display”.</p>
+              <a class="news-link" href="https://cepr.org/events/competition-policy-media-plurality-rpn-joint-event-news-bargaining-codes" target="_blank" rel="noopener noreferrer">View the CEPR event programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-03-20"><span>Mar</span>20, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Lausanne, Switzerland</span></div>
+              <img class="news-thumbnail news-logo news-logo--dark" src="assets/news-unil.svg" alt="University of Lausanne" loading="lazy">
+              <h3 class="news-title">2023 Digital Economy Workshop</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels, 2017-2020”.</p>
+              <a class="news-link" href="https://www.digitalecon.org/workshop/lausanne-2023" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="publications">
+            <time class="news-date" datetime="2023-02-23"><span>Feb</span>23, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Publication</span></div>
+              <img class="news-thumbnail news-cover" src="assets/journal_covers/JEMS_cover.png" alt="Journal of Economics and Management Strategy cover">
+              <h3 class="news-title">New paper accepted by the <em>Journal of Economics &amp; Management Strategy</em></h3>
+              <p>“Platforms and the Transformation of the Content Industries,” by Luis Aguiar, Imke Reimers and Joel Waldfogel, was accepted for publication and is available open access.</p>
+              <a class="news-link" href="https://onlinelibrary.wiley.com/doi/full/10.1111/jems.12519" target="_blank" rel="noopener noreferrer">Read the open-access paper <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="publications">
+            <time class="news-date" datetime="2023-02-21"><span>Feb</span>21, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Publication recognition</span></div>
+              <img class="news-thumbnail news-cover" src="assets/journal_covers/JINDEC_cover.png" alt="Journal of Industrial Economics cover">
+              <h3 class="news-title">Spotify playlists study among the <em>Journal of Industrial Economics</em>’ most cited papers</h3>
+              <p>“Platforms, Power, and Promotion: Evidence from Spotify Playlists,” by Luis Aguiar and Joel Waldfogel, was among the journal’s most cited articles during 2021–2022.</p>
+              <a class="news-link" href="https://onlinelibrary.wiley.com/doi/10.1111/joie.12263" target="_blank" rel="noopener noreferrer">Read the published paper <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2023-02-03"><span>Feb</span>3, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Madrid, Spain</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-ucm.svg" alt="Universidad Complutense de Madrid" loading="lazy">
+              <h3 class="news-title">Workshop on Digital Markets at Universidad Complutense de Madrid</h3>
+              <p>Luis Aguiar presented “Countervailing Platform Power: Spotify and the Major Record Labels, 2017-2020”.</p>
+              <a class="news-link" href="https://www.ucm.es/icae/workshop-on-digital-markets" target="_blank" rel="noopener noreferrer">View the event details <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="people">
+            <time class="news-date" datetime="2023-01-02"><span>Jan</span>2, 2023</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">People &amp; appointments</span></div>
+              <img class="news-thumbnail news-cover" src="assets/journal_covers/IEP_cover.png" alt="Information Economics and Policy journal cover">
+              <h3 class="news-title">Luis Aguiar appointed co-Editor-in-Chief of <em>Information Economics and Policy</em></h3>
+              <p>Following three years as a co-editor, Luis Aguiar was appointed to the journal's co-Editor-in-Chief role.</p>
+              <a class="news-link" href="https://www.sciencedirect.com/journal/information-economics-and-policy/about/editorial-board" target="_blank" rel="noopener noreferrer">View the journal’s editorial board <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2022-12-02"><span>Dec</span>2, 2022</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Hamburg, Germany</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-hamburg.svg" alt="University of Hamburg" loading="lazy">
+              <h3 class="news-title">Conference on the Economics of the Music Industry at the University of Hamburg</h3>
+              <p>Luis Aguiar presented “The Whole World in Their Hands: The Aggregate Impact of Playlists on Music Success, 2017-2020”.</p>
+              <a class="news-link" href="https://www.bwl.uni-hamburg.de/en/fg1452/news/2022-11-1-conference.html" target="_blank" rel="noopener noreferrer">View the organiser’s conference announcement <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2022-11-01"><span>Nov</span>1, 2022</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Zurich, Switzerland</span></div>
+              <img class="news-thumbnail news-logo" src="assets/uzh-logo.svg" alt="University of Zurich" loading="lazy">
+              <h3 class="news-title">UZH Business Economics Research Seminar</h3>
+              <p>Marita Freimane presented “Substituting Away? The Effect of Platform Bargaining Regulation on Content Display”.</p>
+              <a class="news-link" href="https://www.business.uzh.ch/dam/jcr%3Ab880d731-9af3-4f1a-9e0d-39470bf950bd/Liste%20Vortr%C3%A4geHS22.pdf#page=1" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2022-09-29"><span>Sep</span>29, 2022</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Paris, France</span></div>
+              <img class="news-thumbnail news-logo" src="assets/news-telecom.png" alt="Télécom Paris, Institut Polytechnique de Paris" loading="lazy">
+              <h3 class="news-title">Paris Young Economists Seminar on Digital Economics</h3>
+              <p>Marita Freimane presented “Substituting Away? The Effect of Platform Bargaining Regulation on Content Display”.</p>
+              <a class="news-link" href="https://sites.google.com/view/parisdigitaleconomics/archive/young-economist-seminar" target="_blank" rel="noopener noreferrer">View the event series <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="media">
+            <time class="news-date" datetime="2022-09-06"><span>Sep</span>6, 2022</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Media</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/news-conversation.svg" alt="The Conversation">
+              <h3 class="news-title"><em>The Conversation</em> discusses Marita Freimane’s research on news bargaining regulation</h3>
+              <p>In an article on Canada’s proposed Online News Act, Ricard Gil discusses evidence on how regulating payments between digital platforms and publishers can influence the news shown to consumers.</p>
+              <a class="news-link" href="https://theconversation.com/why-ottawas-efforts-to-get-google-and-facebook-to-pay-for-news-content-misses-the-mark-188875" target="_blank" rel="noopener noreferrer">Read the article <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="presentations">
+            <time class="news-date" datetime="2022-09-01"><span>Sep</span>1, 2022</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Presentation</span><span class="news-location">Gran Canaria, Spain</span></div>
+              <img class="news-thumbnail news-logo news-logo--jei" src="assets/JEI_2022_Canarias.jpg" alt="Jornadas de Economía Industrial 2022, Gran Canaria" loading="lazy">
+              <h3 class="news-title">XXXVI Jornadas de Economía Industrial</h3>
+              <p>Marita Freimane presented “Substituting Away? The Effect of Platform Bargaining Regulation on Content Display”.</p>
+              <a class="news-link" href="https://editorialexpress.com/conference/JEI2022/program/JEI2022.html" target="_blank" rel="noopener noreferrer">View the programme <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="grants">
+            <time class="news-date" datetime="2022-03-31"><span>Mar</span>31, 2022</time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Grant</span></div>
+              <img class="news-thumbnail news-logo news-logo--wide" src="assets/fns.png" alt="Swiss National Science Foundation">
+              <h3 class="news-title">Luis Aguiar receives Swiss National Science Foundation grant</h3>
+              <p>The SNSF funded “Digitization and the Power of Online Platforms: Measurement and Implications,” a research project running from September 2022 to August 2026.</p>
+              <a class="news-link" href="https://data.snf.ch/grants/grant/207682" target="_blank" rel="noopener noreferrer">View the SNSF project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card news-item" data-category="media">
+            <time class="news-date" datetime="2021"><span>2021</span></time>
+            <div>
+              <div class="news-item-meta"><span class="news-category">Media</span></div>
+              <div class="news-thumbnail news-logo news-outlets">
+                <img src="assets/news-variety.png" alt="Variety">
+                <img src="assets/news-elpais.svg" alt="El País">
+              </div>
+              <h3 class="news-title">Research on playlist bias featured in the press</h3>
+              <p><em>Variety</em> and <em>El País</em> reported on findings from “Playlisting Favorites: Measuring Platform Bias in the Music Industry.”</p>
+              <a class="news-link" href="publications.html#playlisting-favorites">See the paper and coverage <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="news-groups" data-news-groups hidden>
+          <section class="news-group" data-news-featured aria-labelledby="featured-news-title" hidden>
+            <div class="news-group-header">
+              <h2 class="news-group-title" id="featured-news-title">Highlights</h2>
+              <a class="news-archive-jump" href="#news-archive" data-news-archive-jump>Browse archive <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="news-featured-list" data-news-featured-list></div>
+          </section>
+          <section class="news-group" data-news-latest aria-labelledby="latest-news-title" hidden>
+            <h2 class="news-group-title" id="latest-news-title">Latest News</h2>
+            <div class="news-compact-list news-latest-list" data-news-latest-list></div>
+          </section>
+          <section class="news-group" data-news-upcoming aria-labelledby="upcoming-news-title" hidden>
+            <h2 class="news-group-title" id="upcoming-news-title">Upcoming events</h2>
+            <div class="news-compact-list news-upcoming-list" data-news-upcoming-list></div>
+          </section>
+          <section class="news-group news-archive" id="news-archive" data-news-archive aria-labelledby="archived-news-title" hidden>
+            <h2 class="news-group-title" id="archived-news-title">News archive</h2>
+            <div class="news-toolbar" data-news-controls>
+              <div class="news-filters">
+                <label class="news-filter-field">
+                  <span>Category</span>
+                  <select class="news-filter" data-news-category>
+                    <option value="all">All categories</option>
+                    <option value="organized-events">Events organized</option>
+                    <option value="presentations">Presentations</option>
+                    <option value="grants">Awards &amp; grants</option>
+                    <option value="media">Media</option>
+                    <option value="publications">Publications</option>
+                    <option value="people">People &amp; appointments</option>
+                    <option value="research-visits">Research visits</option>
+                  </select>
+                </label>
+                <label class="news-filter-field">
+                  <span>Year</span>
+                  <select class="news-filter" data-news-year>
+                    <option value="all">All years</option>
+                  </select>
+                </label>
+              </div>
+              <p class="news-count" data-news-count aria-live="polite"></p>
+            </div>
+            <div class="news-years" data-news-years></div>
+            <p class="news-empty" data-news-empty hidden>No news items match these filters.</p>
+          </section>
+        </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="funding-logos" aria-label="Host and funding institutions">
+        <img class="funding-logo funding-logo--uzh" src="assets/uzh-logo.svg" alt="University of Zurich">
         <img class="funding-logo funding-logo--erc" src="assets/LOGO_ERC-FLAG_EU.png" alt="Funded by the European Union through the European Research Council">
         <img class="funding-logo funding-logo--snsf" src="assets/fns.png" alt="Swiss National Science Foundation">
       </div>

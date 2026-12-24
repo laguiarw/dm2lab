@@ -6,20 +6,39 @@
   <title>Publications | Digital Markets & Media Lab</title>
   <meta name="description" content="Publications, working papers, and ongoing research from the Digital Markets & Media Lab.">
   <link rel="icon" type="image/png" href="assets/DM2_logo.png?v=4">
-  <link rel="stylesheet" href="style.css?v=21">
-  <script src="nav.js?v=1" defer></script>
+  <link rel="stylesheet" href="style.css?v=50">
+  <script src="nav.js?v=3" defer></script>
 </head>
-<body class="listing-page">
+<body class="listing-page" id="top">
   <header class="site-header">
     <div class="nav-wrap">
-      <div class="header-logos"><a href="index.html" aria-label="Digital Markets and Media Lab home"><img class="logo-full" src="assets/dm2-logo-full.png" alt="Digital Markets & Media Lab logo"></a><img class="header-uzh-logo" src="assets/uzh-logo.svg" alt="University of Zurich"></div>
+      <div class="header-logos"><a href="index.html" aria-label="Digital Markets and Media Lab home"><img class="logo-full" src="assets/dm2-logo-full.png" alt="Digital Markets & Media Lab logo"></a></div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Toggle main navigation"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
-      <nav class="nav" id="main-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="team.html">Team</a><a class="active" href="publications.html" aria-current="page">Publications</a><!-- <a href="news.html">News</a> --><a href="events.html">Events</a><a href="recode.html">RECODE</a><a href="about.html">About</a></nav>
+      <nav class="nav" id="main-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <div class="nav-dropdown">
+          <a class="active" href="publications.html#top" aria-current="page">Publications</a>
+          <div class="nav-dropdown-menu">
+            <a href="publications.html#journal-publications">Published Papers</a>
+            <a href="publications.html#working-papers">Working Papers</a>
+            <a href="publications.html#work-in-progress">Work in Progress</a>
+          </div>
+        </div>
+        <a href="news.html">News</a>
+        <a href="events.html">Events</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="page-title"><div class="container"><div class="eyebrow">Publications and Working Papers</div></div></section>
+    <section class="page-title">
+      <div class="container">
+        <div class="eyebrow">Publications and Working Papers</div>
+      </div>
+    </section>
 
     <section class="section">
       <div class="container">
@@ -27,7 +46,8 @@
           <h1 class="publication-section-title" id="journal-publications">Refereed Journal Publications</h1>
           <div class="publication-list">
 
-            <article class="card publication-card">
+
+            <article class="card publication-card" id="bad-apples-rotten-tomatoes">
               <div><h3 class="publication-title">Bad Apples on Rotten Tomatoes: Critics, Crowds, and Gender Bias in Product Ratings</h3><p class="publication-meta">Luis Aguiar. <span class="publication-journal">Marketing Science</span>, 2026, 45(1): 63–79.</p><div class="publication-actions"><a class="publication-link" href="https://doi.org/10.1287/mksc.2023.0236" target="_blank" rel="noopener noreferrer">DOI</a><a class="publication-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5042479" target="_blank" rel="noopener noreferrer">WP version</a></div></div>
               <div class="publication-cover-cell"><img class="publication-cover" src="assets/journal_covers/marketing_science_cover.png" alt="Marketing Science journal cover"></div>
             </article>
@@ -42,7 +62,7 @@
               <div class="publication-cover-cell"><img class="publication-cover" src="assets/journal_covers/IJIO_cover.png" alt="International Journal of Industrial Organization cover"></div>
             </article> -->
 
-            <article class="card publication-card">
+            <article class="card publication-card" id="playlisting-favorites">
               <div><h3 class="publication-title">Playlisting Favorites: Measuring Platform Bias in the Music Industry</h3><p class="publication-meta">Luis Aguiar, Joel Waldfogel, and Sarah Waldfogel. <span class="publication-journal">International Journal of Industrial Organization</span>, 2021, 78: 102765.</p><div class="publication-actions"><a class="publication-link" href="https://doi.org/10.1016/j.ijindorg.2021.102765" target="_blank" rel="noopener noreferrer">DOI</a><a class="publication-link" href="https://www.nber.org/papers/w29017" target="_blank" rel="noopener noreferrer">NBER WP</a></div></div>
               <div class="publication-cover-cell"><img class="publication-cover" src="assets/journal_covers/IJIO_cover.png" alt="International Journal of Industrial Organization cover"></div>
               <details class="publication-coverage"><summary>Media coverage</summary><div class="publication-actions"><a class="publication-link" href="https://variety.com/2021/music/news/spotify-new-music-friday-playlist-indie-women-artists-1235082666/" target="_blank" rel="noopener noreferrer">Variety</a><a class="publication-link" href="https://elpais.com/tecnologia/2021-09-11/cada-vez-menos-globales-spotify-hace-que-escuchemos-mas-musica-local.html" target="_blank" rel="noopener noreferrer">El País</a></div></details>
@@ -136,13 +156,13 @@
           </div>
         </section> 
 
-        <!-- <section class="publication-group" aria-labelledby="work-in-progress">
+        <section class="publication-group" aria-labelledby="work-in-progress">
           <h1 class="publication-section-title" id="work-in-progress">Work in Progress</h1>
           <div class="publication-list">
             <article class="card publication-card publication-card--no-cover"><div><h3 class="publication-title">Can Machine Translation Democratize Knowledge Access? Evidence from Wikipedia</h3><p class="publication-meta">Luis Aguiar, Kai Zhu and Joel Waldfogel.</p></div></article>
             <article class="card publication-card publication-card--no-cover"><div><h3 class="publication-title">How Does Social Media Shape Information Diffusion? Evidence from Canada's Online News Act</h3><p class="publication-meta">Luis Aguiar, Joan Calzada, Nestor Duch-Brown, and Ricard Gil.</p></div></article>
           </div>
-        </section> -->
+        </section>
       </div>
     </section>
   </main>
@@ -150,6 +170,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="funding-logos" aria-label="Host and funding institutions">
+        <img class="funding-logo funding-logo--uzh" src="assets/uzh-logo.svg" alt="University of Zurich">
         <img class="funding-logo funding-logo--erc" src="assets/LOGO_ERC-FLAG_EU.png" alt="Funded by the European Union through the European Research Council">
         <img class="funding-logo funding-logo--snsf" src="assets/fns.png" alt="Swiss National Science Foundation">
       </div>

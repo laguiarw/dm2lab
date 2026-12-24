@@ -6,16 +6,31 @@
   <title>Events | Digital Markets & Media Lab</title>
   <meta name="description" content="Conferences, workshops, and research events organized or co-organized by the Digital Markets & Media Lab.">
   <link rel="icon" type="image/png" href="assets/DM2_logo.png?v=4">
-  <link rel="stylesheet" href="style.css?v=21">
-  <script src="nav.js?v=1" defer></script>
+  <link rel="stylesheet" href="style.css?v=50">
+  <script src="nav.js?v=3" defer></script>
   <script src="events.js" defer></script>
 </head>
 <body class="listing-page">
     <header class="site-header">
     <div class="nav-wrap">
-      <div class="header-logos"><a href="index.html" aria-label="Digital Markets and Media Lab home"><img class="logo-full" src="assets/dm2-logo-full.png" alt="Digital Markets & Media Lab logo"></a><img class="header-uzh-logo" src="assets/uzh-logo.svg" alt="University of Zurich"></div>
+      <div class="header-logos"><a href="index.html" aria-label="Digital Markets and Media Lab home"><img class="logo-full" src="assets/dm2-logo-full.png" alt="Digital Markets & Media Lab logo"></a></div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Toggle main navigation"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
-      <nav class="nav" id="main-navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="team.html">Team</a><a href="publications.html">Publications</a><!-- <a href="news.html">News</a> --><a class="active" href="events.html" aria-current="page">Events</a><a href="recode.html">RECODE</a><a href="about.html">About</a></nav>
+      <nav class="nav" id="main-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <div class="nav-dropdown">
+          <a href="publications.html#top">Publications</a>
+          <div class="nav-dropdown-menu">
+            <a href="publications.html#journal-publications">Published Papers</a>
+            <a href="publications.html#working-papers">Working Papers</a>
+            <a href="publications.html#work-in-progress">Work in Progress</a>
+          </div>
+        </div>
+        <a href="news.html">News</a>
+        <a class="active" href="events.html" aria-current="page">Events</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
   </header>
 
@@ -36,7 +51,7 @@
 
         <div class="grid event-grid">
           <!-- Duplicate an article below to add another event. -->
-          <article class="card event-card">
+          <article class="card event-card" id="digital-economy-workshop-2027">
             <!-- An event-gallery block can also be added here for upcoming-event photos. -->
             <div class="event-meta">
               <span class="tag">Workshop</span>
@@ -45,10 +60,23 @@
             <h3>Digital Economy Workshop 2027</h3>
             <dl class="event-details">
               <div><dt>Date</dt><dd>March 14-16, 2027</dd></div>
-              <div><dt>Location</dt><dd>University of Zurich</dd></div>
+              <div><dt>Location</dt><dd>University of Zurich - Department of Business Administration</dd></div>
               <!-- <div><dt>More info</dt><dd><a class="event-link" href="https://www.digitalecon.org/workshop" target="_blank" rel="noopener noreferrer">Digital Economy Network</a></dd></div> -->
             </dl>
             <p>The 9<sup>th</sup> edition of the Digital Economy Workshop will be held at the University of Zurich. The Call for Papers as well as more information is available <a class="event-link" href="https://www.digitalecon.org/workshop/zurich-2027" target="_blank" rel="noopener noreferrer">here</a>.</p>
+          </article>
+
+          <article class="card event-card" id="media-bias-workshop-2027">
+            <div class="event-meta">
+              <span class="tag">Workshop</span>
+              <span class="status">Forthcoming</span>
+            </div>
+            <h3>10th Economics of Media Bias Workshop</h3>
+            <dl class="event-details">
+              <div><dt>Date</dt><dd>May 31–June 1, 2027</dd></div>
+              <div><dt>Location</dt><dd>University of Zurich - Department of Business Administration</dd></div>
+            </dl>
+            <p>The workshop explores the causes and consequences of media bias, including the influence of digital platforms and artificial intelligence. Keynote speakers are Andrea Prat (Columbia University) and Ekaterina Zhuravskaya (Paris School of Economics). The submission deadline is January 31, 2027. See the <a class="event-link" href="https://mediabiasworkshop.org/event/10th-economics-of-media-bias-workshop/" target="_blank" rel="noopener noreferrer">workshop website</a> and <a class="event-link" href="https://mediabiasworkshop.org/wp-content/uploads/2026/08/CfP-Media-Bias-Workshop-Zurich-2027.pdf" target="_blank" rel="noopener noreferrer">call for papers (PDF)</a>.</p>
           </article>
         </div>
 
@@ -58,7 +86,7 @@
 
         <div class="grid event-grid">
           <!-- Duplicate an article below to add another past event. -->
-          <article class="card event-card">
+          <article class="card event-card" id="workshop-digital-platforms-2026">
             <div class="event-gallery" data-gallery aria-label="Photos from the Workshop on Digital Platforms">
               <!-- Adjust --event-image-position separately for each photo.
                    Examples: center, center 30%, 40% 60%, left center. -->
@@ -87,6 +115,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="funding-logos" aria-label="Host and funding institutions">
+        <img class="funding-logo funding-logo--uzh" src="assets/uzh-logo.svg" alt="University of Zurich">
         <img class="funding-logo funding-logo--erc" src="assets/LOGO_ERC-FLAG_EU.png" alt="Funded by the European Union through the European Research Council">
         <img class="funding-logo funding-logo--snsf" src="assets/fns.png" alt="Swiss National Science Foundation">
       </div>
