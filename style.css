@@ -2141,6 +2141,44 @@ h3 {
     padding: 16px;
   }
 
+  .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(35%, var(--news-logo-width, 88px));
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 16px;
+  }
+
+  .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-item-meta, .news-title, p) {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+
+  .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-thumbnail, .news-portrait) {
+    float: none;
+    grid-column: 2;
+    grid-row: 4;
+    max-width: 100%;
+    margin: 0;
+    align-self: end;
+    justify-self: end;
+    object-position: right bottom;
+  }
+
+  .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-link, .news-links) {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: end;
+  }
+
+  .news-year .news-item > div:has(> .news-logo--uc3m) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .news-year .news-item > div:has(> .news-logo--uc3m) > .news-link {
+    white-space: nowrap;
+  }
+
   .news-featured-list,
   .news-compact-list {
     grid-template-columns: minmax(0, 1fr);
