@@ -2230,12 +2230,52 @@ h3 {
     padding: 16px;
   }
 
-  .news-year .news-item:not([data-category="publications"]) > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-thumbnail, .news-portrait) {
-    grid-row: 1 / 3;
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) {
+    grid-template-columns: minmax(0, 1fr) min(35%, var(--news-mobile-image-width, 88px));
+    grid-template-rows: repeat(5, min-content);
+    gap: 0 16px;
   }
 
-  .news-year .news-item:not([data-category="publications"]) > div:has(> :is(.news-thumbnail, .news-portrait)) > p {
+  .news-page .news-year .news-item:has(.news-logo--wide, .news-logo--uc3m, .news-logo--jei) {
+    --news-mobile-image-width: 120px;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > .news-timing {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 8px;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div:has(> :is(.news-thumbnail, .news-portrait)) {
+    display: contents;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div > .news-item-meta {
     grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div > .news-title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div > p {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-thumbnail, .news-portrait) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-link, .news-links) {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    align-self: start;
   }
 
   .news-featured-list,
