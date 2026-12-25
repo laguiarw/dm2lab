@@ -134,7 +134,17 @@
 
     const list = document.createElement("div");
     list.className = "news-list";
-    yearRecords.forEach(({ item }) => list.append(item));
+    yearRecords.forEach(({ item }) => {
+      const timing = document.createElement("div");
+      timing.className = "news-timing";
+      timing.append(item.querySelector(".news-date"));
+      const location = item.querySelector(".news-location");
+      if (location) {
+        timing.append(location);
+      }
+      item.prepend(timing);
+      list.append(item);
+    });
 
     details.append(summary, list);
     yearList.append(details);
