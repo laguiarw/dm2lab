@@ -1308,7 +1308,16 @@ h3 {
 }
 
 .news-item > div:has(> .news-logo--uc3m) {
-  --news-logo-width: 160px;
+  --news-logo-width: 64px;
+}
+
+.news-item > div:has(> .news-logo--ie) {
+  --news-logo-width: 72px;
+}
+
+.news-logo--ie {
+  height: auto;
+  max-height: 36px;
 }
 
 .news-latest-list .news-item > div:has(> .news-logo--uc3m) {
@@ -1322,8 +1331,17 @@ h3 {
 
 .news-logo--uc3m {
   height: auto;
-  filter: brightness(0);
-  opacity: 0.85;
+  max-height: 22px;
+}
+
+.news-item > div:has(> .news-logo--uzh) {
+  --news-logo-width: 87px;
+}
+
+.news-logo--uzh {
+  height: auto;
+  max-height: 37px;
+  mix-blend-mode: multiply;
 }
 
 .news-logo--columbia {
@@ -2239,7 +2257,7 @@ h3 {
     gap: 0 16px;
   }
 
-  .news-page .news-year .news-item:has(.news-logo--wide, .news-logo--uc3m, .news-logo--jei) {
+  .news-page .news-year .news-item:has(.news-logo--wide, .news-logo--jei) {
     --news-mobile-image-width: 120px;
   }
 
