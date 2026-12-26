@@ -508,6 +508,10 @@ h3 {
   border-color: var(--orange);
 }
 
+.hero-actions .text-link {
+  font-weight: 500;
+}
+
 /* ==========================================================================
    6. GENERAL CARDS
    ========================================================================== */
@@ -962,7 +966,7 @@ h3 {
   align-items: center;
   padding: 5px 10px;
   font-size: 13px;
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: #5a557f;
   border: 1px solid rgba(48, 98, 255, 0.28);
   border-radius: var(--card-radius);
@@ -1502,11 +1506,11 @@ h3 {
   grid-template-columns: 132px minmax(0, 1fr);
   gap: clamp(24px, 3vw, 48px);
   padding: clamp(24px, 2.4vw, 34px);
-  border-left: 3px solid var(--news-accent);
+  border-left: 1px solid color-mix(in srgb, var(--news-accent) 65%, transparent);
 }
 
 .news-item:hover {
-  border-color: var(--news-accent);
+  border-color: color-mix(in srgb, var(--news-accent) 65%, transparent);
 }
 
 .news-item[hidden] {
@@ -1632,7 +1636,7 @@ h3 {
   gap: 7px;
   margin-top: 18px;
   font-size: 14px;
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: var(--blue);
 }
 
@@ -1795,7 +1799,7 @@ h3 {
 
 .event-link {
   color: var(--blue);
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
