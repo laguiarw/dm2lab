@@ -257,8 +257,8 @@ h3 {
 .two-col-intro {
   display: grid;
   align-items: center;
-  grid-template-columns: 1.16fr 0.84fr;
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  gap: clamp(24px, 4vw, 56px);
 }
 
 /* Reusable card grids. */
@@ -436,6 +436,7 @@ h3 {
 }
 
 .intro-image {
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1978,10 +1979,6 @@ h3 {
     font-size: clamp(18px, calc(12px + 0.31vw), 20px);
   }
 
-  .home-page .intro-image img {
-    width: min(100%, clamp(540px, calc(360px + 10.16vw), 620px));
-  }
-
 }
 
 /* On tall desktop windows the two short informational pages use the same
@@ -2211,7 +2208,9 @@ h3 {
   }
 
   .intro-image img {
-    max-width: 320px;
+    /* Fill phone screens, with a comfortable cap for the stacked tablet layout. */
+    width: 100%;
+    max-width: 520px;
     border-radius: 18px;
   }
 
