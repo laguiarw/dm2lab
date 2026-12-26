@@ -1273,14 +1273,15 @@ h3 {
   align-self: end;
 }
 
-.news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) {
+/* Reserve the same logo space on every archive card, including cards without an image. */
+.news-year .news-item > div:not(.news-timing) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(35%, var(--news-logo-width, 88px));
+  grid-template-columns: minmax(0, 1fr) 80px;
   grid-template-rows: auto auto 1fr auto;
   column-gap: 16px;
 }
 
-.news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-item-meta, .news-title, p) {
+.news-year .news-item > div:not(.news-timing) > :is(.news-item-meta, .news-title, p) {
   grid-column: 1;
   align-self: start;
 }
@@ -1296,8 +1297,8 @@ h3 {
   object-position: right top;
 }
 
-.news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-link, .news-links) {
-  grid-column: 1 / -1;
+.news-year .news-item > div:not(.news-timing) > :is(.news-link, .news-links) {
+  grid-column: 1;
   grid-row: 4;
   align-self: end;
 }
@@ -1362,7 +1363,7 @@ h3 {
 
 .news-page .news-item[data-category="publications"] > div:has(> .news-cover) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px;
+  grid-template-columns: minmax(0, 1fr) 80px;
   grid-template-rows: auto auto 1fr auto;
   column-gap: 16px;
 }
@@ -1384,23 +1385,49 @@ h3 {
 }
 
 .news-page .news-item[data-category="publications"] > div:has(> .news-cover) > :is(.news-link, .news-links) {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: start;
+}
+
+.news-page :is(.news-featured-list, .news-latest-list) .news-item[data-category="publications"] > div:has(> .news-cover) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 16px;
+}
+
+.news-page :is(.news-featured-list, .news-latest-list) .news-item[data-category="publications"] > div:has(> .news-cover) > :is(.news-item-meta, .news-title, p) {
+  grid-column: 1;
+  align-self: start;
+}
+
+.news-page :is(.news-featured-list, .news-latest-list) .news-item[data-category="publications"] > div:has(> .news-cover) > .news-cover {
+  float: none;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  max-width: 100%;
+  margin: 0;
+  align-self: start;
+  justify-self: end;
+  object-position: right top;
+}
+
+.news-page :is(.news-featured-list, .news-latest-list) .news-item[data-category="publications"] > div:has(> .news-cover) > :is(.news-link, .news-links) {
   grid-column: 1 / -1;
   grid-row: 4;
   align-self: start;
 }
 
-.news-page .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)):not(:has(> p)) {
-  grid-template-rows: min-content min-content 1fr;
-}
-
-.news-page .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)):not(:has(> p)) > :is(.news-thumbnail, .news-portrait) {
-  grid-row: 1 / -1;
-}
-
-.news-page .news-year .news-item > div:has(> :is(.news-thumbnail, .news-portrait)):not(:has(> p)) > :is(.news-link, .news-links) {
-  grid-column: 1;
+/* Archive descriptions span the card below the title and logo. */
+.news-page :is(.news-year) .news-item > div:not(.news-timing):has(> p) > p {
+  grid-column: 1 / -1;
   grid-row: 3;
-  align-self: start;
+  min-width: 0;
+}
+
+.news-page :is(.news-year) .news-item > div:not(.news-timing):has(> p) > :is(.news-thumbnail, .news-portrait, .news-cover) {
+  grid-row: 1 / 3;
 }
 
 .news-outlets {
@@ -2251,49 +2278,53 @@ h3 {
     padding: 16px;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) {
+  .news-year .news-item > div:not(.news-timing) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) {
     grid-template-columns: minmax(0, 1fr) min(35%, var(--news-mobile-image-width, 88px));
     grid-template-rows: repeat(5, min-content);
     gap: 0 16px;
   }
 
-  .news-page .news-year .news-item:has(.news-logo--wide, .news-logo--jei) {
-    --news-mobile-image-width: 120px;
+  .news-page .news-year .news-item {
+    --news-mobile-image-width: 80px;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > .news-timing {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > .news-timing {
     grid-column: 1;
     grid-row: 1;
     margin-bottom: 8px;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div:has(> :is(.news-thumbnail, .news-portrait)) {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > div:has(> :is(.news-thumbnail, .news-portrait, .news-cover)) {
     display: contents;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div > .news-item-meta {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > div > .news-item-meta {
     grid-column: 1 / -1;
     grid-row: 2;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div > .news-title {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > div > .news-title {
     grid-column: 1 / -1;
     grid-row: 3;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div > p {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > div:not(.news-timing):has(> p) > p {
     grid-column: 1 / -1;
     grid-row: 4;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-thumbnail, .news-portrait) {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > div:has(> :is(.news-thumbnail, .news-portrait, .news-cover)) > :is(.news-thumbnail, .news-portrait, .news-cover) {
     grid-column: 2;
     grid-row: 1;
     align-self: start;
     justify-self: end;
   }
 
-  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait) > div:has(> :is(.news-thumbnail, .news-portrait)) > :is(.news-link, .news-links) {
+  .news-page .news-year .news-item:has(.news-thumbnail, .news-portrait, .news-cover) > div:has(> :is(.news-thumbnail, .news-portrait, .news-cover)) > :is(.news-link, .news-links) {
     grid-column: 1 / -1;
     grid-row: 5;
     align-self: start;
