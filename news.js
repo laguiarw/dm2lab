@@ -154,13 +154,15 @@
   const updateCount = (total) => `${total} ${total === 1 ? "update" : "updates"}`;
 
   const showNews = () => {
-    const category = categoryFilter.value;
+    const categories = new Set(Array.from(
+      categoryFilter.querySelectorAll("input:checked"), (input) => input.value
+    ));
     const year = yearFilter.value;
-    const isFiltered = category !== "all" || year !== "all";
+    const isFiltered = categories.size > 0 || year !== "all";
     const filterRecords = (entries) => {
       let total = 0;
       entries.forEach((record) => {
-        const matches = (category === "all" || category === record.category) &&
+        const matches = (categories.size === 0 || categories.has(record.category)) &&
           (year === "all" || year === record.year);
         record.item.hidden = !matches;
         if (matches) {

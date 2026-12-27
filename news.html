@@ -6,9 +6,9 @@
   <title>News | Digital Markets &amp; Media Lab</title>
   <meta name="description" content="Events, awards, grants, media mentions, publications, and other news from the Digital Markets &amp; Media Lab.">
   <link rel="icon" type="image/png" href="assets/DM2_logo.png?v=4">
-  <link rel="stylesheet" href="style.css?v=67">
+  <link rel="stylesheet" href="style.css?v=68">
   <script src="nav.js?v=3" defer></script>
-  <script src="news.js?v=7" defer></script>
+  <script src="news.js?v=8" defer></script>
 </head>
 <body class="listing-page news-page">
   <header class="site-header">
@@ -1072,19 +1072,19 @@
             <h2 class="news-group-title" id="archived-news-title">News archive</h2>
             <div class="news-toolbar" data-news-controls>
               <div class="news-filters">
-                <label class="news-filter-field">
-                  <span>Category</span>
-                  <select class="news-filter" data-news-category>
-                    <option value="all">All categories</option>
-                    <option value="organized-events">Events organized</option>
-                    <option value="presentations">Presentations</option>
-                    <option value="grants">Awards &amp; grants</option>
-                    <option value="media">Media</option>
-                    <option value="publications">Publications</option>
-                    <option value="people">People &amp; appointments</option>
-                    <option value="research-visits">Research visits</option>
-                  </select>
-                </label>
+                <fieldset class="news-tag-filter" data-news-category aria-describedby="news-tag-hint">
+                  <legend>Categories</legend>
+                  <p class="news-tag-hint" id="news-tag-hint">Select any tags. Leave all unchecked to show every category.</p>
+                  <div class="news-tag-options">
+                    <label class="news-tag"><input type="checkbox" value="organized-events"> Events organized</label>
+                    <label class="news-tag"><input type="checkbox" value="presentations"> Presentations</label>
+                    <label class="news-tag"><input type="checkbox" value="grants"> Awards &amp; grants</label>
+                    <label class="news-tag"><input type="checkbox" value="media"> Media</label>
+                    <label class="news-tag"><input type="checkbox" value="publications"> Publications</label>
+                    <label class="news-tag"><input type="checkbox" value="people"> People &amp; appointments</label>
+                    <label class="news-tag"><input type="checkbox" value="research-visits"> Research visits</label>
+                  </div>
+                </fieldset>
                 <label class="news-filter-field">
                   <span>Year</span>
                   <select class="news-filter" data-news-year>
