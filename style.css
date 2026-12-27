@@ -1340,8 +1340,9 @@ h3 {
 }
 
 .news-logo--uzh {
+  width: 64px;
   height: auto;
-  max-height: 37px;
+  max-height: 30px;
   mix-blend-mode: multiply;
 }
 
