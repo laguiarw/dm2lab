@@ -24,14 +24,14 @@
   /* --- Main font sizes ---------------------------------------------------
    * These variables control each distinct text environment.
    */
-  --font-size-body: 16px;                 /* Normal page and card text */
-  --font-size-lead: 16px;                 /* Introductory paragraphs */
-  --font-size-prose: 17px;                /* Long-form text blocks */
-  --font-size-page-title: clamp(22px, 5.2vw, 22px); /* Main H1 titles */
-  --font-size-listing-title: 22px;        /* Publications, News and Events headings */
-  --font-size-section-title: clamp(26px, 3.2vw, 36px); /* H2 titles */
-  --font-size-card-title: 20px;           /* H3 and card titles */
-  --font-size-navigation: 15px;           /* Header navigation */
+  --font-size-body: clamp(16px, 0.85vw, 18px); /* Normal page and card text */
+  --font-size-lead: var(--font-size-body); /* Introductory paragraphs */
+  --font-size-prose: var(--font-size-body); /* Long-form text blocks */
+  --font-size-page-title: clamp(20px, 1.15vw, 26px); /* Main H1 titles */
+  --font-size-listing-title: var(--font-size-page-title); /* Publications, News and Events headings */
+  --font-size-section-title: var(--font-size-page-title); /* H2 titles */
+  --font-size-card-title: clamp(17px, 1.1vw, 19px); /* H3 and card titles */
+  --font-size-navigation: clamp(15px, 0.8vw, 17px); /* Header navigation */
   --font-size-eyebrow: 13px;              /* Small uppercase section labels */
   --font-size-role: 14px;                 /* Team member positions */
   --font-size-person-link: 14px;          /* Personal website links */
@@ -43,7 +43,7 @@
    * 400 = regular, 600 = semibold, 700 = bold, 800 = extra bold.
    */
   --weight-body: 400;
-  --weight-heading: 700;
+  --weight-heading: 400;
   --weight-link: 700;
   --weight-label: 800;
 
@@ -101,16 +101,8 @@
   --snsf-logo-height: 25px;
 }
 
-/* Larger-screen scaling overrides */
+/* Responsive layout settings; typography is defined above. */
 :root {
-  --font-size-body: clamp(16px, 0.85vw, 18px);
-  --font-size-lead: clamp(16px, 1vw, 18px);
-  --font-size-prose: clamp(17px, 0.95vw, 20px);
-  --font-size-page-title: clamp(28px, 3.2vw, 28px);
-  --font-size-section-title: clamp(28px, 2.4vw, 42px);
-  --font-size-card-title: clamp(20px, 1.2vw, 24px);
-  --font-size-navigation: clamp(15px, 0.8vw, 17px);
-
   /* Stay at the laptop-sized canvas through typical 14-inch viewports, then
    * expand gradually on larger desktop displays. The upper cap keeps prose
    * and cards from becoming uncomfortably wide on ultrawide screens. */
@@ -618,7 +610,7 @@ h3 {
 
 .about-intro-grid .contact-details {
   padding-top: 6px;
-  font-size: clamp(16px, calc(11px + 0.31vw), 17px);
+  font-size: var(--font-size-body);
   line-height: 1.4;
 }
 
@@ -846,7 +838,7 @@ h3 {
 .tag {
   padding: 5px 10px;
   font-size: var(--font-size-tag);
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: #2448b8;
   background: rgba(48, 98, 255, 0.07);
   border-radius: 999px;
@@ -918,8 +910,8 @@ h3 {
 
 .publication-title {
   margin-bottom: 0;
-  font-size: 16px; /* Change this value to resize individual paper titles. */
-  font-weight: 550;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--weight-body);
   line-height: 1.35;
   color: var(--blue);
 }
@@ -927,7 +919,7 @@ h3 {
 .publication-card .publication-meta,
 .publication-card .publication-note {
   margin: 6px 0 0;
-  font-size: 15px; /* Change this value to resize citation and author text. */
+  font-size: var(--font-size-body);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -987,7 +979,7 @@ h3 {
 .publication-coverage summary {
   cursor: pointer;
   font-size: 14px;
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: var(--muted);
 }
 
@@ -1105,6 +1097,7 @@ h3 {
 
 .news-tag:has(input:checked) {
   border-color: var(--news-accent);
+  font-weight: 600;
 }
 
 .news-tag:has(input:focus-visible),
@@ -1165,6 +1158,11 @@ h3 {
 .news-group-title {
   margin-bottom: 16px;
   font-size: var(--font-size-listing-title);
+  font-weight: 500;
+}
+
+.news-group:has(> :is(.news-featured-list, .news-latest-list, .news-upcoming-list)) .news-group-title {
+  font-weight: var(--weight-body);
 }
 
 .news-group-header {
@@ -1580,7 +1578,7 @@ h3 {
 .news-year-summary {
   padding: 16px 20px;
   font-size: 20px;
-  font-weight: var(--weight-link);
+  font-weight: 500;
   color: var(--ink-strong);
   cursor: pointer;
 }
@@ -1594,6 +1592,7 @@ h3 {
   float: right;
   margin-top: 4px;
   font-size: 13px;
+  font-weight: var(--weight-body);
   color: var(--muted);
 }
 
@@ -1654,6 +1653,11 @@ h3 {
   margin-bottom: 6px;
 }
 
+.news-item p {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
 .news-year .news-item p {
   margin-top: 6px;
 }
@@ -1693,7 +1697,7 @@ h3 {
 .news-date {
   padding-top: 1px;
   font-size: var(--font-size-date);
-  font-weight: var(--weight-link);
+  font-weight: var(--weight-body);
   color: var(--news-accent);
 }
 
@@ -1701,7 +1705,7 @@ h3 {
   display: block;
   margin-bottom: 2px;
   font-size: 12px;
-  font-weight: var(--weight-label);
+  font-weight: var(--weight-body);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--news-accent);
@@ -1717,7 +1721,7 @@ h3 {
 
 .news-category {
   font-size: 11px;
-  font-weight: var(--weight-label);
+  font-weight: var(--weight-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--news-accent);
@@ -1728,10 +1732,15 @@ h3 {
   color: var(--muted);
 }
 
-/* News titles are smaller than main section headings. */
+/* Match the LA News page typography. */
 .news-title {
   margin-bottom: 0;
-  font-size: 17px;
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  font-variant: normal;
+  letter-spacing: normal;
+  line-height: var(--line-height-body);
+  color: var(--ink-strong);
 }
 
 .news-links {
@@ -1792,6 +1801,10 @@ h3 {
 /* Event cards use wider columns than the general two-column card grid. */
 .event-grid {
   grid-template-columns: minmax(0, 820px);
+}
+
+.event-card > h3 {
+  font-weight: 700;
 }
 
 .event-card {
@@ -2035,11 +2048,6 @@ h3 {
     height: 118px;
   }
 
-  /* Publications, News and Events headings scale across desktop widths. */
-  :root {
-    --font-size-listing-title: clamp(22px, calc(17px + 0.35vw), 26px);
-  }
-
   .publication-card {
     grid-template-columns:
       minmax(0, 1fr)
@@ -2053,14 +2061,12 @@ h3 {
   }
 
   .publication-title {
-    font-size: clamp(16px, calc(11px + 0.35vw), 20px);
     line-height: 1.4;
   }
 
   .publication-card .publication-meta,
   .publication-card .publication-note {
     margin-top: clamp(6px, calc(2px + 0.31vw), 8px);
-    font-size: clamp(15px, calc(10.5px + 0.29vw), 18px);
     line-height: 1.6;
   }
 
@@ -2086,11 +2092,6 @@ h3 {
 
   .home-page .two-col-intro {
     gap: clamp(56px, 3.13vw, 80px);
-  }
-
-  .home-page .lead,
-  .about-page .lead {
-    font-size: clamp(18px, calc(12px + 0.31vw), 20px);
   }
 
 }
