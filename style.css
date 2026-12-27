@@ -1044,37 +1044,36 @@ h3 {
 }
 
 .news-filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  flex: 1;
   gap: 12px 16px;
 }
 
 .news-filter-field {
   display: grid;
-  gap: 5px;
+  gap: 6px;
   font-size: 12px;
-  font-weight: var(--weight-label);
+  line-height: 18px;
+  font-weight: 400;
   color: var(--muted);
 }
 
 .news-tag-filter {
-  flex: 1 1 420px;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
   color: var(--muted);
   font-size: 12px;
-  font-weight: var(--weight-label);
+  font-weight: 400;
+  line-height: 18px;
 }
 
 .news-tag-filter legend {
+  margin-bottom: 6px;
   padding: 0;
-}
-
-.news-tag-hint {
-  margin: 5px 0 8px;
-  font-weight: normal;
 }
 
 .news-tag-options {
@@ -1084,30 +1083,32 @@ h3 {
 }
 
 .news-tag {
+  --news-accent: var(--ink-strong);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 42px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--paper);
+  background: color-mix(in srgb, var(--news-accent) 22%, var(--paper));
   color: var(--ink-strong);
+  font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
 
 .news-tag input {
   margin: 0;
-  accent-color: #3062ff;
+  accent-color: var(--news-accent);
 }
 
 .news-tag:has(input:checked) {
-  border-color: #3062ff;
-  background: rgba(48, 98, 255, 0.08);
+  border-color: var(--news-accent);
 }
 
-.news-tag:has(input:focus-visible) {
+.news-tag:has(input:focus-visible),
+.news-tag:focus-visible {
   outline: 3px solid rgba(48, 98, 255, 0.24);
   outline-offset: 2px;
 }
@@ -1123,6 +1124,14 @@ h3 {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+.news-filters .news-filter {
+  height: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  font-weight: 400;
+  line-height: 18px;
 }
 
 .news-filter:hover {
@@ -1653,31 +1662,31 @@ h3 {
   margin-top: 10px;
 }
 
-.news-item[data-category="organized-events"] {
+:is(.news-item, .news-tag)[data-category="organized-events"] {
   --news-accent: #d97b7b;
 }
 
-.news-item[data-category="presentations"] {
+:is(.news-item, .news-tag)[data-category="presentations"] {
   --news-accent: var(--orange);
 }
 
-.news-item[data-category="grants"] {
+:is(.news-item, .news-tag)[data-category="grants"] {
   --news-accent: #537087;
 }
 
-.news-item[data-category="media"] {
+:is(.news-item, .news-tag)[data-category="media"] {
   --news-accent: #8b5cf6;
 }
 
-.news-item[data-category="publications"] {
+:is(.news-item, .news-tag)[data-category="publications"] {
   --news-accent: #159e8c;
 }
 
-.news-item[data-category="people"] {
+:is(.news-item, .news-tag)[data-category="people"] {
   --news-accent: #3062ff;
 }
 
-.news-item[data-category="research-visits"] {
+:is(.news-item, .news-tag)[data-category="research-visits"] {
   --news-accent: #68834f;
 }
 

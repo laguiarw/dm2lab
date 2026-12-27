@@ -11,6 +11,7 @@
   const archiveSection = document.querySelector("[data-news-archive]");
   const yearList = document.querySelector("[data-news-years]");
   const categoryFilter = document.querySelector("[data-news-category]");
+  const allCategories = document.querySelector("[data-news-all]");
   const yearFilter = document.querySelector("[data-news-year]");
   const count = document.querySelector("[data-news-count]");
   const emptyState = document.querySelector("[data-news-empty]");
@@ -155,8 +156,9 @@
 
   const showNews = () => {
     const categories = new Set(Array.from(
-      categoryFilter.querySelectorAll("input:checked"), (input) => input.value
+      categoryFilter.querySelectorAll("input[value]:checked"), (input) => input.value
     ));
+    allCategories.checked = categories.size === 0;
     const year = yearFilter.value;
     const isFiltered = categories.size > 0 || year !== "all";
     const filterRecords = (entries) => {
@@ -184,6 +186,12 @@
     emptyState.hidden = archivedCount !== 0;
   };
 
+  allCategories.addEventListener("change", () => {
+    categoryFilter.querySelectorAll("input[value]").forEach((input) => {
+      input.checked = false;
+    });
+    showNews();
+  });
   categoryFilter.addEventListener("change", showNews);
   yearFilter.addEventListener("change", showNews);
   source.hidden = true;
