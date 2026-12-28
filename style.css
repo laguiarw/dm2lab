@@ -230,6 +230,25 @@ h3 {
   padding-top: var(--eyebrow-top-spacing);
 }
 
+/* Center the introduction in the space between the header and footer.
+ * Content can still grow naturally and scroll on shorter or stacked screens. */
+.home-page {
+  min-height: 100svh;
+}
+
+.home-page main {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-page .home-intro {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  padding-block: clamp(32px, 6vh, 80px);
+}
+
 /* The footer already supplies the page's lower separator. */
 .section.border.home-intro {
   border-bottom: 0;
@@ -2096,22 +2115,12 @@ h3 {
 
 }
 
-/* On tall desktop windows the two short informational pages use the same
- * vertically balanced composition on both monitors. */
+/* Vertically balance About on tall desktop windows. Home uses the responsive
+ * centering rules above at every viewport size. */
 @media (min-width: 1600px) and (min-height: 800px) {
-  .home-page main,
   .about-page main {
     display: flex;
     flex-direction: column;
-  }
-
-  .home-page .home-intro {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    width: 100%;
-    padding-top: clamp(64px, 5vh, 80px);
-    padding-bottom: clamp(88px, 8vh, 120px);
   }
 
   .about-page main {
