@@ -177,7 +177,7 @@ h3 {
   color: var(--ink-strong);
 }
 
-/* Main page title, used on Projects, Publications, and Contact. */
+/* Main page title, used on Grants, Publications, and Contact. */
 h1 {
   margin-bottom: 22px;
   font-size: var(--font-size-page-title);
